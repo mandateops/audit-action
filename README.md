@@ -26,7 +26,7 @@ jobs:
 | `start-command` | empty | Optional backend start command. |
 | `scenarios` | empty | Comma-separated hosted scenario names. |
 | `working-directory` | `.` | Local command directory. |
-| `cli-version` | `0.7.31` | Exact npm CLI release. |
+| `cli-version` | `0.7.33` | Exact npm CLI release. |
 | `runner` | `github-actions` | Hosted runner selection. |
 | `fail-on` | `FAIL` | Verdict that fails the workflow. |
 

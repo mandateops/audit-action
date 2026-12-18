@@ -37,7 +37,7 @@ on:
         description: "Exact npm CLI version shipped by this release."
         required: false
         type: string
-        default: "0.7.31"
+        default: "0.7.33"
       runner:
         description: "Hosted runner requested from MandateOps."
         required: false
@@ -99,7 +99,7 @@ jobs:
         env:
           INSTALL_SCRIPT: ${{ runner.temp }}/mandateops-audit-action/.github/scripts/install-cli.sh
           CLI_VERSION: ${{ inputs.cli-version }}
-          CLI_INTEGRITY: sha512-EAJHojPef99z75JGaJ8zbgkjjBopf96yJJ7j9kGqemJWiTNQAn8xqAS5df0Vw3/HJASAFruhcmAVYv9clHgcfA==
+          CLI_INTEGRITY: sha512-Cm/vjyNV0zKxCMilIFi2hALCQ9MxWk066ALj3ZxA0luE7R7ddl+BbtRcqmXgOR8BX+E0P71nPq65KwMopVaCeA==
         run: bash "$INSTALL_SCRIPT"
       - name: Start backend
         env:
@@ -184,7 +184,7 @@ jobs:
         env:
           INSTALL_SCRIPT: ${{ runner.temp }}/mandateops-audit-action/.github/scripts/install-cli.sh
           CLI_VERSION: ${{ inputs.cli-version }}
-          CLI_INTEGRITY: sha512-EAJHojPef99z75JGaJ8zbgkjjBopf96yJJ7j9kGqemJWiTNQAn8xqAS5df0Vw3/HJASAFruhcmAVYv9clHgcfA==
+          CLI_INTEGRITY: sha512-Cm/vjyNV0zKxCMilIFi2hALCQ9MxWk066ALj3ZxA0luE7R7ddl+BbtRcqmXgOR8BX+E0P71nPq65KwMopVaCeA==
         run: bash "$INSTALL_SCRIPT"
       - id: hosted
         name: Submit hosted suite
@@ -222,7 +222,7 @@ jobs:
         env:
           INSTALL_SCRIPT: ${{ runner.temp }}/mandateops-audit-action/.github/scripts/install-cli.sh
           CLI_VERSION: ${{ inputs.cli-version }}
-          CLI_INTEGRITY: sha512-EAJHojPef99z75JGaJ8zbgkjjBopf96yJJ7j9kGqemJWiTNQAn8xqAS5df0Vw3/HJASAFruhcmAVYv9clHgcfA==
+          CLI_INTEGRITY: sha512-Cm/vjyNV0zKxCMilIFi2hALCQ9MxWk066ALj3ZxA0luE7R7ddl+BbtRcqmXgOR8BX+E0P71nPq65KwMopVaCeA==
         run: bash "$INSTALL_SCRIPT"
       - id: upload
         env:
