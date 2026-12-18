@@ -1,0 +1,7 @@
+title = "audit-action secret scan"
+
+[allowlist]
+description = "The tiny self-test carries sanitised, synthetic UUIDs in evidence fields named key; it is not a credential."
+paths = [
+  '''fixtures/tiny/verified-run/''',
+]

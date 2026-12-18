@@ -1,0 +1,37 @@
+name: mandateops setup
+description: Install a pinned, checksum-verified mandateops CLI and put it on the PATH.
+inputs:
+  version:
+    description: Exact CLI version, X.Y.Z.
+    required: true
+  sha256:
+    description: SHA-256 of this runner's MandateOps CLI release tarball; defaults to the checksum this action ships for the version.
+    required: false
+    default: ""
+  archive:
+    description: Path to a local MandateOps CLI release tarball instead of downloading one.
+    required: false
+    default: ""
+  release-url:
+    description: Download URL template with {version} and {file}; empty uses the default in lib/defaults.env.
+    required: false
+    default: ""
+outputs:
+  version:
+    description: The installed version.
+    value: ${{ steps.install.outputs.version }}
+  path:
+    description: Path of the installed mandateops binary.
+    value: ${{ steps.install.outputs.path }}
+runs:
+  using: composite
+  steps:
+    - id: install
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_SHA256: ${{ inputs.sha256 }}
+        INPUT_ARCHIVE: ${{ inputs.archive }}
+        INPUT_RELEASE_URL: ${{ inputs.release-url }}
+      run: '"$ACTION_PATH/setup.sh"'

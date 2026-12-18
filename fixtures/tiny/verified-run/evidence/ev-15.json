@@ -1,0 +1,18 @@
+{
+  "action": "inspect_capacity",
+  "elapsed_ms": 0,
+  "outcome": {
+    "body": {
+      "available": "90000",
+      "committed": "10000",
+      "consistency": "atomic",
+      "consumed": "0",
+      "payoutsInScope": 1,
+      "source": "adapter",
+      "units": "minor"
+    },
+    "result": "response"
+  },
+  "requests": 1,
+  "started_ms": 217
+}

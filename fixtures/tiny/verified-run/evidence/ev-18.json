@@ -1,0 +1,14 @@
+{
+  "action": "quiesce",
+  "elapsed_ms": 11163,
+  "outcome": {
+    "result": "waited"
+  },
+  "requests": 1,
+  "started_ms": 1318,
+  "window": {
+    "lease_ms": 1000,
+    "retry_delay_ms": 1000,
+    "window_ms": 11000
+  }
+}

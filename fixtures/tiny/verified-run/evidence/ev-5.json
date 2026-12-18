@@ -1,0 +1,10 @@
+{
+  "action": "arm_stimulus",
+  "elapsed_ms": 0,
+  "outcome": {
+    "result": "waited"
+  },
+  "requests": 1,
+  "started_ms": 63,
+  "stimulus": "proxy_cut"
+}

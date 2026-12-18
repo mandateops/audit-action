@@ -1,0 +1,62 @@
+# Copy to .github/workflows/mandateops-audit.yml in your repository.
+# The readable example uses v1. For an immutable pin, replace v1 with the
+# full commit SHA resolved from the v1 tag in mandateops/audit-action.
+#
+# Two jobs on purpose. Code that runs in a job can reach every later step of
+# that job, so the job that runs your tests never holds the agent key. A
+# second job, on a fresh runner with a freshly installed CLI, uploads the kept
+# run bundle, and only for pushes to main.
+name: MandateOps audit
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: mandateops-${{ github.ref }}
+  # Superseded pull request runs stop; runs on main always finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  audit:
+    name: MandateOps audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      artifact-name: ${{ steps.audit.outputs.artifact-name }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2.0.2
+        with:
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile
+      - id: audit
+        uses: mandateops/audit-action/run@v1 # For immutable use, pin the full SHA of the v1 tag's commit.
+        with:
+          version: 0.1.0
+          command: bun test --timeout 300000 audit/
+  upload:
+    name: Upload audit results
+    needs: audit
+    # Only pushes to main, and only once the audit made a bundle.
+    if: >-
+      always() && github.event_name == 'push' &&
+      needs.audit.outputs.artifact-name != '' &&
+      (needs.audit.result == 'success' || needs.audit.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ needs.audit.outputs.artifact-name }}
+          path: runs
+      - uses: mandateops/audit-action/upload@v1 # For immutable use, pin the full SHA of the v1 tag's commit.
+        with:
+          version: 0.1.0
+          runs-directory: runs
+          # Empty uses the hosted API. Set this only to override the default.
+          api-url: ${{ vars.MANDATEOPS_API_URL }}
+          # Create the key in your workspace with "Can record runs".
+          agent-key: ${{ secrets.MANDATEOPS_API_KEY }}

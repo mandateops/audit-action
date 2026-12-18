@@ -1,0 +1,7 @@
+{
+  "flow": {
+    "account": "payer-1",
+    "amount": "10000"
+  },
+  "kind": "reserved"
+}

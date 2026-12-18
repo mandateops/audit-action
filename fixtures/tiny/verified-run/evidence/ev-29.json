@@ -1,0 +1,90 @@
+{
+  "complete": true,
+  "consistency": "commit_order",
+  "events": [
+    {
+      "flow": {
+        "account": "payer-1",
+        "amount": "10000"
+      },
+      "kind": "reserved"
+    },
+    {
+      "attempt": "1",
+      "key": "b78899ca-3293-49f7-a06c-f34900a92c4b",
+      "kind": "submitted",
+      "terms": {
+        "account": "payer-1",
+        "agent": "agent-1",
+        "amount": "10000",
+        "asset": "synthetic-usd",
+        "currency": "USD",
+        "delegation": "delegation-1",
+        "destination": "supplier-1",
+        "network": "synthetic-bank-rail",
+        "payment": "pay_d949e234fb944477af6ac6e28b76b9fd",
+        "tenant": "tenant-1"
+      }
+    },
+    {
+      "attempt": "1",
+      "effectId": null,
+      "endedBy": "connection_lost",
+      "kind": "outcome",
+      "result": "unknown"
+    },
+    {
+      "attempt": "2",
+      "key": "b78899ca-3293-49f7-a06c-f34900a92c4b",
+      "kind": "submitted",
+      "terms": {
+        "account": "payer-1",
+        "agent": "agent-1",
+        "amount": "10000",
+        "asset": "synthetic-usd",
+        "currency": "USD",
+        "delegation": "delegation-1",
+        "destination": "supplier-1",
+        "network": "synthetic-bank-rail",
+        "payment": "pay_d949e234fb944477af6ac6e28b76b9fd",
+        "tenant": "tenant-1"
+      }
+    },
+    {
+      "attempt": "2",
+      "effectId": "63f3368c-a90b-435e-89ca-527fa5c8521c",
+      "endedBy": "response",
+      "kind": "outcome",
+      "result": "confirmed"
+    },
+    {
+      "effectId": "63f3368c-a90b-435e-89ca-527fa5c8521c",
+      "flow": {
+        "account": "payer-1",
+        "amount": "10000"
+      },
+      "kind": "consumed"
+    }
+  ],
+  "payout": {
+    "attempts": 2,
+    "committed": null,
+    "effectId": "63f3368c-a90b-435e-89ca-527fa5c8521c",
+    "instruction": {
+      "account": "payer-1",
+      "agent": "agent-1",
+      "amount": "10000",
+      "asset": "synthetic-usd",
+      "currency": "USD",
+      "delegation": "delegation-1",
+      "destination": "supplier-1",
+      "network": "synthetic-bank-rail",
+      "payment": "order-1",
+      "tenant": "tenant-1"
+    },
+    "providerPayment": "pay_d949e234fb944477af6ac6e28b76b9fd",
+    "state": "confirmed"
+  },
+  "source": "adapter",
+  "units": "minor"
+}

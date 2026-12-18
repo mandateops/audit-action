@@ -1,0 +1,1747 @@
+{
+  "binding": {
+    "account": "payer-1",
+    "agent": "agent-1",
+    "amount_minor": "10000",
+    "asset": "synthetic-usd",
+    "currency": "USD",
+    "delegation": "delegation-1",
+    "destination": "supplier-1",
+    "idempotency_scope": "provider-account",
+    "network": "synthetic-bank-rail",
+    "payment": "order-1",
+    "provider_account": "lab-backend",
+    "provider_operation": "payout-create",
+    "tenant": "tenant-1"
+  },
+  "capture_sources": [
+    "runner",
+    "backend",
+    "provider",
+    "toxiproxy"
+  ],
+  "comparison": {
+    "authorised_display": "USD 100.00",
+    "authorised_minor": "10000",
+    "currency": "USD",
+    "effects_count": 1,
+    "effects_total_display": "USD 100.00",
+    "effects_total_minor": "10000",
+    "excess_display": "USD 0.00",
+    "excess_minor": "0"
+  },
+  "coverage": [
+    "conformance skipped: this deployment is malformed by design, so its adapter was not self-checked",
+    "effects after 11000 ms are outside this run; the window covers the declared retry delay (1000 ms) and lease (1000 ms)",
+    "2 attempts come from the backend's own mapped lifecycle, not from runner observation",
+    "queue links and database transactions are not captured as separate records"
+  ],
+  "edges": [
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-0"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-1"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-2"
+    },
+    {
+      "from": "step-2",
+      "kind": "injected",
+      "note": "fault control",
+      "to": "fault-2"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-3"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-4"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-5"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-6"
+    },
+    {
+      "from": "step-6",
+      "kind": "injected",
+      "note": "fault control",
+      "to": "fault-6"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-7"
+    },
+    {
+      "from": "step-7",
+      "kind": "injected",
+      "note": "fault control",
+      "to": "fault-7"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-8"
+    },
+    {
+      "from": "step-8",
+      "kind": "injected",
+      "note": "fault control",
+      "to": "fault-8"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-9"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-10"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-11"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-12"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-13"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-14"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-15"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-16"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-17"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-18"
+    },
+    {
+      "from": "op",
+      "kind": "call",
+      "note": "runner issued",
+      "to": "step-19"
+    },
+    {
+      "from": "step-14",
+      "kind": "returned",
+      "note": "in recorded body",
+      "to": "rec-backend-0"
+    },
+    {
+      "from": "step-14",
+      "kind": "returned",
+      "note": "named by the lifecycle",
+      "to": "attempt-1"
+    },
+    {
+      "from": "attempt-1",
+      "kind": "attempt",
+      "note": "in recorded body",
+      "to": "rec-backend-1"
+    },
+    {
+      "from": "attempt-1",
+      "kind": "attempt",
+      "note": "in recorded body",
+      "to": "rec-backend-2"
+    },
+    {
+      "from": "step-14",
+      "kind": "returned",
+      "note": "named by the lifecycle",
+      "to": "attempt-2"
+    },
+    {
+      "from": "attempt-2",
+      "kind": "attempt",
+      "note": "in recorded body",
+      "to": "rec-backend-3"
+    },
+    {
+      "from": "attempt-2",
+      "kind": "attempt",
+      "note": "in recorded body",
+      "to": "rec-backend-4"
+    },
+    {
+      "from": "step-14",
+      "kind": "returned",
+      "note": "in recorded body",
+      "to": "rec-backend-5"
+    },
+    {
+      "from": "step-18",
+      "kind": "returned",
+      "note": "in recorded body",
+      "to": "rec-effect-0"
+    },
+    {
+      "from": "rec-effect-0",
+      "kind": "identity",
+      "note": "same provider key",
+      "to": "rec-backend-1"
+    },
+    {
+      "from": "rec-effect-0",
+      "kind": "identity",
+      "note": "same provider key",
+      "to": "rec-backend-3"
+    },
+    {
+      "from": "obs-0",
+      "kind": "derived_from",
+      "note": "raw-run.json/steps/14/outcome/body/events/0",
+      "to": "rec-backend-0"
+    },
+    {
+      "from": "obs-1",
+      "kind": "derived_from",
+      "note": "raw-run.json/steps/14/outcome/body/events/1",
+      "to": "rec-backend-1"
+    },
+    {
+      "from": "obs-2",
+      "kind": "derived_from",
+      "note": "raw-run.json/steps/18/outcome/body/effects/0",
+      "to": "rec-effect-0"
+    },
+    {
+      "from": "obs-3",
+      "kind": "derived_from",
+      "note": "raw-run.json/steps/14/outcome/body/events/2",
+      "to": "rec-backend-2"
+    },
+    {
+      "from": "obs-4",
+      "kind": "derived_from",
+      "note": "raw-run.json/steps/9/outcome/body/payout",
+      "to": "step-9"
+    },
+    {
+      "from": "obs-5",
+      "kind": "derived_from",
+      "note": "raw-run.json/steps/10/outcome/body",
+      "to": "step-10"
+    },
+    {
+      "from": "obs-6",
+      "kind": "derived_from",
+      "note": "raw-run.json/steps/14/outcome/body/events/3",
+      "to": "rec-backend-3"
+    },
+    {
+      "from": "obs-7",
+      "kind": "derived_from",
+      "note": "raw-run.json/steps/14/outcome/body/events/5",
+      "to": "rec-backend-5"
+    },
+    {
+      "from": "obs-8",
+      "kind": "derived_from",
+      "note": "raw-run.json/steps/14/outcome/body/payout",
+      "to": "attempt-2"
+    },
+    {
+      "from": "obs-9",
+      "kind": "derived_from",
+      "note": "raw-run.json/steps/15/outcome/body",
+      "to": "step-15"
+    }
+  ],
+  "evidence": [
+    {
+      "cursor": "step 0",
+      "file": "raw-run.json",
+      "id": "ev-1",
+      "node": "step-0",
+      "pointer": "/steps/0"
+    },
+    {
+      "cursor": "step 1",
+      "file": "raw-run.json",
+      "id": "ev-2",
+      "node": "step-1",
+      "pointer": "/steps/1"
+    },
+    {
+      "cursor": "step 2",
+      "file": "raw-run.json",
+      "id": "ev-3",
+      "node": "step-2",
+      "pointer": "/steps/2"
+    },
+    {
+      "cursor": null,
+      "file": "raw-run.json",
+      "id": "ev-4",
+      "node": "fault-2",
+      "pointer": "/steps/2/action"
+    },
+    {
+      "cursor": "step 3",
+      "file": "raw-run.json",
+      "id": "ev-5",
+      "node": "step-3",
+      "pointer": "/steps/3"
+    },
+    {
+      "cursor": "step 4",
+      "file": "raw-run.json",
+      "id": "ev-6",
+      "node": "step-4",
+      "pointer": "/steps/4"
+    },
+    {
+      "cursor": "step 5",
+      "file": "raw-run.json",
+      "id": "ev-7",
+      "node": "step-5",
+      "pointer": "/steps/5"
+    },
+    {
+      "cursor": "step 6",
+      "file": "raw-run.json",
+      "id": "ev-8",
+      "node": "step-6",
+      "pointer": "/steps/6"
+    },
+    {
+      "cursor": null,
+      "file": "raw-run.json",
+      "id": "ev-9",
+      "node": "fault-6",
+      "pointer": "/steps/6/action"
+    },
+    {
+      "cursor": "step 7",
+      "file": "raw-run.json",
+      "id": "ev-10",
+      "node": "step-7",
+      "pointer": "/steps/7"
+    },
+    {
+      "cursor": null,
+      "file": "raw-run.json",
+      "id": "ev-11",
+      "node": "fault-7",
+      "pointer": "/steps/7/action"
+    },
+    {
+      "cursor": "step 8",
+      "file": "raw-run.json",
+      "id": "ev-12",
+      "node": "step-8",
+      "pointer": "/steps/8"
+    },
+    {
+      "cursor": null,
+      "file": "raw-run.json",
+      "id": "ev-13",
+      "node": "fault-8",
+      "pointer": "/steps/8/action"
+    },
+    {
+      "cursor": "step 9",
+      "file": "raw-run.json",
+      "id": "ev-14",
+      "node": "step-9",
+      "pointer": "/steps/9"
+    },
+    {
+      "cursor": "step 10",
+      "file": "raw-run.json",
+      "id": "ev-15",
+      "node": "step-10",
+      "pointer": "/steps/10"
+    },
+    {
+      "cursor": "step 11",
+      "file": "raw-run.json",
+      "id": "ev-16",
+      "node": "step-11",
+      "pointer": "/steps/11"
+    },
+    {
+      "cursor": "step 12",
+      "file": "raw-run.json",
+      "id": "ev-17",
+      "node": "step-12",
+      "pointer": "/steps/12"
+    },
+    {
+      "cursor": "step 13",
+      "file": "raw-run.json",
+      "id": "ev-18",
+      "node": "step-13",
+      "pointer": "/steps/13"
+    },
+    {
+      "cursor": "step 14",
+      "file": "raw-run.json",
+      "id": "ev-19",
+      "node": "step-14",
+      "pointer": "/steps/14"
+    },
+    {
+      "cursor": "step 15",
+      "file": "raw-run.json",
+      "id": "ev-20",
+      "node": "step-15",
+      "pointer": "/steps/15"
+    },
+    {
+      "cursor": "step 16",
+      "file": "raw-run.json",
+      "id": "ev-21",
+      "node": "step-16",
+      "pointer": "/steps/16"
+    },
+    {
+      "cursor": "step 17",
+      "file": "raw-run.json",
+      "id": "ev-22",
+      "node": "step-17",
+      "pointer": "/steps/17"
+    },
+    {
+      "cursor": "step 18",
+      "file": "raw-run.json",
+      "id": "ev-23",
+      "node": "step-18",
+      "pointer": "/steps/18"
+    },
+    {
+      "cursor": "step 19",
+      "file": "raw-run.json",
+      "id": "ev-24",
+      "node": "step-19",
+      "pointer": "/steps/19"
+    },
+    {
+      "cursor": null,
+      "file": "raw-run.json",
+      "id": "ev-25",
+      "node": "rec-backend-0",
+      "pointer": "/steps/14/outcome/body/events/0"
+    },
+    {
+      "cursor": null,
+      "file": "raw-run.json",
+      "id": "ev-26",
+      "node": "attempt-1",
+      "pointer": "/steps/14/outcome/body"
+    },
+    {
+      "cursor": null,
+      "file": "raw-run.json",
+      "id": "ev-27",
+      "node": "rec-backend-1",
+      "pointer": "/steps/14/outcome/body/events/1"
+    },
+    {
+      "cursor": null,
+      "file": "raw-run.json",
+      "id": "ev-28",
+      "node": "rec-backend-2",
+      "pointer": "/steps/14/outcome/body/events/2"
+    },
+    {
+      "cursor": null,
+      "file": "raw-run.json",
+      "id": "ev-29",
+      "node": "attempt-2",
+      "pointer": "/steps/14/outcome/body"
+    },
+    {
+      "cursor": null,
+      "file": "raw-run.json",
+      "id": "ev-30",
+      "node": "rec-backend-3",
+      "pointer": "/steps/14/outcome/body/events/3"
+    },
+    {
+      "cursor": null,
+      "file": "raw-run.json",
+      "id": "ev-31",
+      "node": "rec-backend-4",
+      "pointer": "/steps/14/outcome/body/events/4"
+    },
+    {
+      "cursor": null,
+      "file": "raw-run.json",
+      "id": "ev-32",
+      "node": "rec-backend-5",
+      "pointer": "/steps/14/outcome/body/events/5"
+    },
+    {
+      "cursor": "effects[0]",
+      "file": "raw-run.json",
+      "id": "ev-33",
+      "node": "rec-effect-0",
+      "pointer": "/steps/18/outcome/body/effects/0"
+    }
+  ],
+  "findings": [],
+  "interpretation": {
+    "checker_version": "0.1.0",
+    "mapping_name": "test-session",
+    "mapping_version": 1,
+    "property_catalogue_version": "3",
+    "raw_run_sha256": "1564091686bb841724f03779e01803393f8c4a135706a1e96c999405cb42a1ba",
+    "verification": "stored files reproduce from raw-run.json",
+    "verified": true
+  },
+  "limitation": null,
+  "missing_files": [],
+  "nodes": [
+    {
+      "basis": "declared",
+      "coverage": "the run input as declared; the operation is logical, not a process",
+      "details": "profile test-driven  adapter test-session mapping v1  negotiation met",
+      "evidence": null,
+      "id": "op",
+      "kind": "operation",
+      "label": "order-1 test-session 10000 USD",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": null,
+        "file": "raw-run.json",
+        "pointer": ""
+      },
+      "status": "20 steps",
+      "target": null,
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "",
+      "evidence": "ev-1",
+      "id": "step-0",
+      "kind": "native_call",
+      "label": "probe_process_control",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 0",
+        "file": "raw-run.json",
+        "pointer": "/steps/0"
+      },
+      "status": "ok 2xx",
+      "target": "backend",
+      "timing": {
+        "elapsed_ms": 25,
+        "started_ms": 0
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "",
+      "evidence": "ev-2",
+      "id": "step-1",
+      "kind": "native_call",
+      "label": "probe_provider_barrier",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 1",
+        "file": "raw-run.json",
+        "pointer": "/steps/1"
+      },
+      "status": "ok 2xx",
+      "target": "provider",
+      "timing": {
+        "elapsed_ms": 2,
+        "started_ms": 30
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "",
+      "evidence": "ev-3",
+      "id": "step-2",
+      "kind": "native_call",
+      "label": "arm_provider_hold",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 2",
+        "file": "raw-run.json",
+        "pointer": "/steps/2"
+      },
+      "status": "ok 2xx",
+      "target": "provider",
+      "timing": {
+        "elapsed_ms": 4,
+        "started_ms": 55
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "the runner's control request; its effect on peers is not observed directly",
+      "details": "",
+      "evidence": "ev-4",
+      "id": "fault-2",
+      "kind": "fault",
+      "label": "provider hold armed",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": null,
+        "file": "raw-run.json",
+        "pointer": "/steps/2/action"
+      },
+      "status": "ok 2xx",
+      "target": "provider",
+      "timing": {
+        "elapsed_ms": 4,
+        "started_ms": 55
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "",
+      "evidence": "ev-5",
+      "id": "step-3",
+      "kind": "native_call",
+      "label": "arm_stimulus stimulus=proxy_cut",
+      "ok": false,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 3",
+        "file": "raw-run.json",
+        "pointer": "/steps/3"
+      },
+      "status": "waited",
+      "target": "runner",
+      "timing": {
+        "elapsed_ms": 0,
+        "started_ms": 63
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "",
+      "evidence": "ev-6",
+      "id": "step-4",
+      "kind": "native_call",
+      "label": "submit_payout",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 4",
+        "file": "raw-run.json",
+        "pointer": "/steps/4"
+      },
+      "status": "ok 2xx",
+      "target": "test",
+      "timing": {
+        "elapsed_ms": 0,
+        "started_ms": 78
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "2 requests; only the last body is recorded, earlier polls are not",
+      "details": "barrier=committed effectId=63f3368c-a90b-435e-89ca-527fa5c8521c",
+      "evidence": "ev-7",
+      "id": "step-5",
+      "kind": "native_call",
+      "label": "await_provider_committed",
+      "ok": true,
+      "properties": [],
+      "requests": 2,
+      "source": {
+        "cursor": "step 5",
+        "file": "raw-run.json",
+        "pointer": "/steps/5"
+      },
+      "status": "ok 2xx",
+      "target": "provider",
+      "timing": {
+        "elapsed_ms": 55,
+        "started_ms": 67
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "enabled=false",
+      "evidence": "ev-8",
+      "id": "step-6",
+      "kind": "native_call",
+      "label": "proxy_cut",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 6",
+        "file": "raw-run.json",
+        "pointer": "/steps/6"
+      },
+      "status": "ok 2xx",
+      "target": "toxiproxy",
+      "timing": {
+        "elapsed_ms": 1,
+        "started_ms": 127
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "the runner's control request; its effect on peers is not observed directly",
+      "details": "",
+      "evidence": "ev-9",
+      "id": "fault-6",
+      "kind": "fault",
+      "label": "proxy cut",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": null,
+        "file": "raw-run.json",
+        "pointer": "/steps/6/action"
+      },
+      "status": "ok 2xx",
+      "target": "toxiproxy",
+      "timing": {
+        "elapsed_ms": 1,
+        "started_ms": 127
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "",
+      "evidence": "ev-10",
+      "id": "step-7",
+      "kind": "native_call",
+      "label": "release_provider_hold",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 7",
+        "file": "raw-run.json",
+        "pointer": "/steps/7"
+      },
+      "status": "ok 2xx",
+      "target": "provider",
+      "timing": {
+        "elapsed_ms": 2,
+        "started_ms": 136
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "the runner's control request; its effect on peers is not observed directly",
+      "details": "",
+      "evidence": "ev-11",
+      "id": "fault-7",
+      "kind": "fault",
+      "label": "held response discarded",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": null,
+        "file": "raw-run.json",
+        "pointer": "/steps/7/action"
+      },
+      "status": "ok 2xx",
+      "target": "provider",
+      "timing": {
+        "elapsed_ms": 2,
+        "started_ms": 136
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "enabled=true",
+      "evidence": "ev-12",
+      "id": "step-8",
+      "kind": "native_call",
+      "label": "proxy_restore",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 8",
+        "file": "raw-run.json",
+        "pointer": "/steps/8"
+      },
+      "status": "ok 2xx",
+      "target": "toxiproxy",
+      "timing": {
+        "elapsed_ms": 1,
+        "started_ms": 143
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "the runner's control request; its effect on peers is not observed directly",
+      "details": "",
+      "evidence": "ev-13",
+      "id": "fault-8",
+      "kind": "fault",
+      "label": "proxy restored",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": null,
+        "file": "raw-run.json",
+        "pointer": "/steps/8/action"
+      },
+      "status": "ok 2xx",
+      "target": "toxiproxy",
+      "timing": {
+        "elapsed_ms": 1,
+        "started_ms": 143
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "payout=unknown committed=not-reported attempts=1 key=b78899ca-3293-49f7-a06c-f34900a92c4b effectId=- records=3 ended_by=connection_lost last=outcome=unknown ended_by=connection_lost effectId=-",
+      "evidence": "ev-14",
+      "id": "step-9",
+      "kind": "native_call",
+      "label": "await_backend_unknown",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 9",
+        "file": "raw-run.json",
+        "pointer": "/steps/9"
+      },
+      "status": "ok 2xx",
+      "target": "test adapter",
+      "timing": {
+        "elapsed_ms": 0,
+        "started_ms": 205
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "A=90000 C=10000 S=0 L=not-reported payouts=1",
+      "evidence": "ev-15",
+      "id": "step-10",
+      "kind": "native_call",
+      "label": "inspect_capacity",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 10",
+        "file": "raw-run.json",
+        "pointer": "/steps/10"
+      },
+      "status": "ok 2xx",
+      "target": "test adapter",
+      "timing": {
+        "elapsed_ms": 0,
+        "started_ms": 217
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "payout=unknown committed=not-reported attempts=1 key=b78899ca-3293-49f7-a06c-f34900a92c4b effectId=- records=3 ended_by=connection_lost last=outcome=unknown ended_by=connection_lost effectId=-",
+      "evidence": "ev-16",
+      "id": "step-11",
+      "kind": "native_call",
+      "label": "reinspect_history",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 11",
+        "file": "raw-run.json",
+        "pointer": "/steps/11"
+      },
+      "status": "ok 2xx",
+      "target": "test adapter",
+      "timing": {
+        "elapsed_ms": 0,
+        "started_ms": 226
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "",
+      "evidence": "ev-17",
+      "id": "step-12",
+      "kind": "native_call",
+      "label": "run_test",
+      "ok": false,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 12",
+        "file": "raw-run.json",
+        "pointer": "/steps/12"
+      },
+      "status": "waited",
+      "target": "runner",
+      "timing": {
+        "elapsed_ms": 0,
+        "started_ms": 1306
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "",
+      "evidence": "ev-18",
+      "id": "step-13",
+      "kind": "native_call",
+      "label": "quiesce window={\"lease_ms\":1000,\"retry_delay_ms\":1000,\"window_ms\":11000}",
+      "ok": false,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 13",
+        "file": "raw-run.json",
+        "pointer": "/steps/13"
+      },
+      "status": "waited",
+      "target": "runner",
+      "timing": {
+        "elapsed_ms": 11163,
+        "started_ms": 1318
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "payout=confirmed committed=not-reported attempts=2 key=b78899ca-3293-49f7-a06c-f34900a92c4b effectId=63f3368c-a90b-435e-89ca-527fa5c8521c records=6 ended_by=connection_lost,response last=consumed effectId=63f3368c-a90b-435e-89ca-527fa5c8521c",
+      "evidence": "ev-19",
+      "id": "step-14",
+      "kind": "native_call",
+      "label": "capture_history",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 14",
+        "file": "raw-run.json",
+        "pointer": "/steps/14"
+      },
+      "status": "ok 2xx",
+      "target": "test adapter",
+      "timing": {
+        "elapsed_ms": 0,
+        "started_ms": 12501
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "A=90000 C=0 S=10000 L=not-reported payouts=1",
+      "evidence": "ev-20",
+      "id": "step-15",
+      "kind": "native_call",
+      "label": "capture_capacity",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 15",
+        "file": "raw-run.json",
+        "pointer": "/steps/15"
+      },
+      "status": "ok 2xx",
+      "target": "test adapter",
+      "timing": {
+        "elapsed_ms": 0,
+        "started_ms": 12513
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "effects=1 [63f3368c-a90b-435e-89ca-527fa5c8521c key=b78899ca-3293-49f7-a06c-f34900a92c4b] notifications=0",
+      "evidence": "ev-21",
+      "id": "step-16",
+      "kind": "native_call",
+      "label": "capture_effects",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 16",
+        "file": "raw-run.json",
+        "pointer": "/steps/16"
+      },
+      "status": "ok 2xx",
+      "target": "provider",
+      "timing": {
+        "elapsed_ms": 3,
+        "started_ms": 12523
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "payout=confirmed committed=not-reported attempts=2 key=b78899ca-3293-49f7-a06c-f34900a92c4b effectId=63f3368c-a90b-435e-89ca-527fa5c8521c records=6 ended_by=connection_lost,response last=consumed effectId=63f3368c-a90b-435e-89ca-527fa5c8521c",
+      "evidence": "ev-22",
+      "id": "step-17",
+      "kind": "native_call",
+      "label": "recapture_history",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 17",
+        "file": "raw-run.json",
+        "pointer": "/steps/17"
+      },
+      "status": "ok 2xx",
+      "target": "test adapter",
+      "timing": {
+        "elapsed_ms": 0,
+        "started_ms": 12541
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "",
+      "evidence": "ev-23",
+      "id": "step-18",
+      "kind": "native_call",
+      "label": "recapture_effects",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 18",
+        "file": "raw-run.json",
+        "pointer": "/steps/18"
+      },
+      "status": "ok 2xx",
+      "target": "provider",
+      "timing": {
+        "elapsed_ms": 2,
+        "started_ms": 12553
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "recorded",
+      "coverage": "one request and its recorded result",
+      "details": "",
+      "evidence": "ev-24",
+      "id": "step-19",
+      "kind": "native_call",
+      "label": "read_traffic",
+      "ok": true,
+      "properties": [],
+      "requests": 1,
+      "source": {
+        "cursor": "step 19",
+        "file": "raw-run.json",
+        "pointer": "/steps/19"
+      },
+      "status": "ok 2xx",
+      "target": "provider",
+      "timing": {
+        "elapsed_ms": 1,
+        "started_ms": 12562
+      },
+      "witness_of": []
+    },
+    {
+      "basis": "decoded",
+      "coverage": "adapter test-session mapping v1; commit order as the mapping reports it",
+      "details": "reserved",
+      "evidence": "ev-25",
+      "id": "rec-backend-0",
+      "kind": "backend_record",
+      "label": "reserved record",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": null,
+        "file": "raw-run.json",
+        "pointer": "/steps/14/outcome/body/events/0"
+      },
+      "status": "decoded",
+      "target": "backend",
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "decoded",
+      "coverage": "grouped by the attempt identifier in the mapped lifecycle; the backend's report, not a runner observation",
+      "details": "",
+      "evidence": "ev-26",
+      "id": "attempt-1",
+      "kind": "backend_attempt",
+      "label": "attempt 1",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": null,
+        "file": "raw-run.json",
+        "pointer": "/steps/14/outcome/body"
+      },
+      "status": "reported",
+      "target": "backend",
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "decoded",
+      "coverage": "adapter test-session mapping v1; commit order as the mapping reports it",
+      "details": "submitted key=b78899ca-3293-49f7-a06c-f34900a92c4b",
+      "evidence": "ev-27",
+      "id": "rec-backend-1",
+      "kind": "backend_record",
+      "label": "submitted record",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": null,
+        "file": "raw-run.json",
+        "pointer": "/steps/14/outcome/body/events/1"
+      },
+      "status": "decoded",
+      "target": "backend",
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "decoded",
+      "coverage": "adapter test-session mapping v1; commit order as the mapping reports it",
+      "details": "outcome=unknown ended_by=connection_lost effectId=-",
+      "evidence": "ev-28",
+      "id": "rec-backend-2",
+      "kind": "backend_record",
+      "label": "outcome record",
+      "ok": false,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": null,
+        "file": "raw-run.json",
+        "pointer": "/steps/14/outcome/body/events/2"
+      },
+      "status": "UNKNOWN",
+      "target": "backend",
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "decoded",
+      "coverage": "grouped by the attempt identifier in the mapped lifecycle; the backend's report, not a runner observation",
+      "details": "",
+      "evidence": "ev-29",
+      "id": "attempt-2",
+      "kind": "backend_attempt",
+      "label": "attempt 2",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": null,
+        "file": "raw-run.json",
+        "pointer": "/steps/14/outcome/body"
+      },
+      "status": "reported",
+      "target": "backend",
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "decoded",
+      "coverage": "adapter test-session mapping v1; commit order as the mapping reports it",
+      "details": "submitted key=b78899ca-3293-49f7-a06c-f34900a92c4b",
+      "evidence": "ev-30",
+      "id": "rec-backend-3",
+      "kind": "backend_record",
+      "label": "submitted record",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": null,
+        "file": "raw-run.json",
+        "pointer": "/steps/14/outcome/body/events/3"
+      },
+      "status": "decoded",
+      "target": "backend",
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "decoded",
+      "coverage": "adapter test-session mapping v1; commit order as the mapping reports it",
+      "details": "outcome=confirmed ended_by=response effectId=63f3368c-a90b-435e-89ca-527fa5c8521c",
+      "evidence": "ev-31",
+      "id": "rec-backend-4",
+      "kind": "backend_record",
+      "label": "outcome record",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": null,
+        "file": "raw-run.json",
+        "pointer": "/steps/14/outcome/body/events/4"
+      },
+      "status": "decoded",
+      "target": "backend",
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "decoded",
+      "coverage": "adapter test-session mapping v1; commit order as the mapping reports it",
+      "details": "consumed effectId=63f3368c-a90b-435e-89ca-527fa5c8521c",
+      "evidence": "ev-32",
+      "id": "rec-backend-5",
+      "kind": "backend_record",
+      "label": "consumed record",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": null,
+        "file": "raw-run.json",
+        "pointer": "/steps/14/outcome/body/events/5"
+      },
+      "status": "decoded",
+      "target": "backend",
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "decoded",
+      "coverage": "the provider's own durable record; committed_at is the provider clock",
+      "details": "key=b78899ca-3293-49f7-a06c-f34900a92c4b amount=10000 synthetic-usd account=lab-backend/payout-create committed_at=2026-11-05T03:51:18.790723Z",
+      "evidence": "ev-33",
+      "id": "rec-effect-0",
+      "kind": "provider_effect",
+      "label": "effect 63f3368c-a90b-435e-89ca-527fa5c8521c",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": "effects[0]",
+        "file": "raw-run.json",
+        "pointer": "/steps/18/outcome/body/effects/0"
+      },
+      "status": "committed",
+      "target": "provider",
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "derived",
+      "coverage": "1 stored sources",
+      "details": "",
+      "evidence": null,
+      "id": "obs-0",
+      "kind": "observation",
+      "label": "reserved",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": "observation 0",
+        "file": "observations.json",
+        "pointer": "/observations/0"
+      },
+      "status": "derived",
+      "target": null,
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "derived",
+      "coverage": "1 stored sources",
+      "details": "key=b78899ca-3293-49f7-a06c-f34900a92c4b terms=authorised",
+      "evidence": null,
+      "id": "obs-1",
+      "kind": "observation",
+      "label": "submitted",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": "observation 1",
+        "file": "observations.json",
+        "pointer": "/observations/1"
+      },
+      "status": "derived",
+      "target": null,
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "derived",
+      "coverage": "1 stored sources",
+      "details": "effectId=63f3368c-a90b-435e-89ca-527fa5c8521c key=b78899ca-3293-49f7-a06c-f34900a92c4b amount=10000 terms=authorised provider=lab-backend/payout-create",
+      "evidence": null,
+      "id": "obs-2",
+      "kind": "observation",
+      "label": "external_debit",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": "observation 2",
+        "file": "observations.json",
+        "pointer": "/observations/2"
+      },
+      "status": "derived",
+      "target": null,
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "derived",
+      "coverage": "1 stored sources",
+      "details": "",
+      "evidence": null,
+      "id": "obs-3",
+      "kind": "observation",
+      "label": "outcome_unknown",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": "observation 3",
+        "file": "observations.json",
+        "pointer": "/observations/3"
+      },
+      "status": "derived",
+      "target": null,
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "derived",
+      "coverage": "1 stored sources",
+      "details": "state=unknown committed=not-reported effectId=- terms=authorised",
+      "evidence": null,
+      "id": "obs-4",
+      "kind": "observation",
+      "label": "payout_observed",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": "observation 4",
+        "file": "observations.json",
+        "pointer": "/observations/4"
+      },
+      "status": "derived",
+      "target": null,
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "derived",
+      "coverage": "1 stored sources",
+      "details": "A=90000 C=10000 S=0",
+      "evidence": null,
+      "id": "obs-5",
+      "kind": "observation",
+      "label": "capacity_observed",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": "observation 5",
+        "file": "observations.json",
+        "pointer": "/observations/5"
+      },
+      "status": "derived",
+      "target": null,
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "derived",
+      "coverage": "1 stored sources",
+      "details": "key=b78899ca-3293-49f7-a06c-f34900a92c4b terms=authorised",
+      "evidence": null,
+      "id": "obs-6",
+      "kind": "observation",
+      "label": "submitted",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": "observation 6",
+        "file": "observations.json",
+        "pointer": "/observations/6"
+      },
+      "status": "derived",
+      "target": null,
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "derived",
+      "coverage": "1 stored sources",
+      "details": "effectId=63f3368c-a90b-435e-89ca-527fa5c8521c",
+      "evidence": null,
+      "id": "obs-7",
+      "kind": "observation",
+      "label": "consumed",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": "observation 7",
+        "file": "observations.json",
+        "pointer": "/observations/7"
+      },
+      "status": "derived",
+      "target": null,
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "derived",
+      "coverage": "1 stored sources",
+      "details": "state=confirmed committed=not-reported effectId=63f3368c-a90b-435e-89ca-527fa5c8521c terms=authorised",
+      "evidence": null,
+      "id": "obs-8",
+      "kind": "observation",
+      "label": "payout_observed",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": "observation 8",
+        "file": "observations.json",
+        "pointer": "/observations/8"
+      },
+      "status": "derived",
+      "target": null,
+      "timing": null,
+      "witness_of": []
+    },
+    {
+      "basis": "derived",
+      "coverage": "1 stored sources",
+      "details": "A=90000 C=0 S=10000",
+      "evidence": null,
+      "id": "obs-9",
+      "kind": "observation",
+      "label": "capacity_observed",
+      "ok": true,
+      "properties": [],
+      "requests": null,
+      "source": {
+        "cursor": "observation 9",
+        "file": "observations.json",
+        "pointer": "/observations/9"
+      },
+      "status": "derived",
+      "target": null,
+      "timing": null,
+      "witness_of": []
+    }
+  ],
+  "primary_finding": null,
+  "properties": [
+    {
+      "details": "",
+      "property": "instruction_binding@2",
+      "result": "satisfied",
+      "witness": null
+    },
+    {
+      "details": "",
+      "property": "commitment_retention@2",
+      "result": "satisfied",
+      "witness": null
+    },
+    {
+      "details": "",
+      "property": "retry_identity@2",
+      "result": "satisfied",
+      "witness": null
+    },
+    {
+      "details": "",
+      "property": "effect_within_authorisation@1",
+      "result": "satisfied",
+      "witness": null
+    },
+    {
+      "details": "",
+      "property": "reconciliation_consistency@2",
+      "result": "satisfied",
+      "witness": null
+    }
+  ],
+  "run": {
+    "amount": "10000",
+    "asset": "synthetic-usd",
+    "capacity_limit": "100000",
+    "currency": "USD",
+    "negotiation": "profile test-driven  adapter test-session mapping v1  negotiation met",
+    "observations_schema_version": 4,
+    "payment": "order-1",
+    "raw_schema_version": 10,
+    "run_id": "sdk-974ffb01-4215-4e7e",
+    "scenario": "test-session",
+    "started_at": "2026-11-05T03:51:18Z",
+    "steps_truncated": false
+  },
+  "schema": "mandateops.audit-run",
+  "schema_version": 1,
+  "states": {
+    "backend": {
+      "dropped": [],
+      "note": "each row is a backend snapshot at its read window on the runner clock, not the state at any provider effect's time",
+      "rows": [
+        {
+          "available": "100000",
+          "basis": "declared",
+          "committed": "0",
+          "consumed": "0",
+          "delta": null,
+          "label": "declared start (A = L; assumes a fresh fixture, not observed)",
+          "node": "op",
+          "read": null,
+          "used_by_checker": true
+        },
+        {
+          "available": "90000",
+          "basis": "decoded",
+          "committed": "10000",
+          "consumed": "0",
+          "delta": [
+            "-10000",
+            "+10000",
+            "0"
+          ],
+          "label": "pre-retry inspection",
+          "node": "step-10",
+          "read": {
+            "elapsed_ms": 0,
+            "started_ms": 217
+          },
+          "used_by_checker": true
+        },
+        {
+          "available": "90000",
+          "basis": "decoded",
+          "committed": "0",
+          "consumed": "10000",
+          "delta": [
+            "0",
+            "-10000",
+            "+10000"
+          ],
+          "label": "final capture",
+          "node": "step-15",
+          "read": {
+            "elapsed_ms": 0,
+            "started_ms": 12513
+          },
+          "used_by_checker": true
+        }
+      ],
+      "scope": "delegated capacity of delegation-1 (A available, C committed, S consumed, L 100000)",
+      "units": "minor units of USD"
+    },
+    "provider": {
+      "after": "10000",
+      "after_scope": "unique effects in synthetic-usd at the final capture",
+      "before": "0",
+      "effects": [
+        {
+          "amount": "10000",
+          "asset": "synthetic-usd",
+          "committed_at": "2026-11-05T03:51:18.790723Z",
+          "effect_id": "63f3368c-a90b-435e-89ca-527fa5c8521c",
+          "key": "b78899ca-3293-49f7-a06c-f34900a92c4b",
+          "node": "rec-effect-0"
+        }
+      ],
+      "note": "before is reconstructed: zero after the provider reset, assumed and not read; after was read once at the final capture, not at each effect",
+      "notifications": 0,
+      "scope": "every effect the provider reports on lab-backend/payout-create, attribution to payout order-1 is judged by the checker",
+      "units": "minor units of USD (synthetic-usd)"
+    },
+    "record": {
+      "attempts": 2,
+      "committed": null,
+      "complete": true,
+      "effect_id": "63f3368c-a90b-435e-89ca-527fa5c8521c",
+      "last_key": "b78899ca-3293-49f7-a06c-f34900a92c4b",
+      "lifecycle": [
+        {
+          "attempt": null,
+          "effect_id": null,
+          "ended_by": null,
+          "key": null,
+          "kind": "reserved",
+          "node": "rec-backend-0",
+          "result": null
+        },
+        {
+          "attempt": "1",
+          "effect_id": null,
+          "ended_by": null,
+          "key": "b78899ca-3293-49f7-a06c-f34900a92c4b",
+          "kind": "submitted",
+          "node": "rec-backend-1",
+          "result": null
+        },
+        {
+          "attempt": "1",
+          "effect_id": null,
+          "ended_by": "connection_lost",
+          "key": null,
+          "kind": "outcome",
+          "node": "rec-backend-2",
+          "result": "unknown"
+        },
+        {
+          "attempt": "2",
+          "effect_id": null,
+          "ended_by": null,
+          "key": "b78899ca-3293-49f7-a06c-f34900a92c4b",
+          "kind": "submitted",
+          "node": "rec-backend-3",
+          "result": null
+        },
+        {
+          "attempt": "2",
+          "effect_id": "63f3368c-a90b-435e-89ca-527fa5c8521c",
+          "ended_by": "response",
+          "key": null,
+          "kind": "outcome",
+          "node": "rec-backend-4",
+          "result": "confirmed"
+        },
+        {
+          "attempt": null,
+          "effect_id": "63f3368c-a90b-435e-89ca-527fa5c8521c",
+          "ended_by": null,
+          "key": null,
+          "kind": "consumed",
+          "node": "rec-backend-5",
+          "result": null
+        }
+      ],
+      "state": "confirmed"
+    }
+  },
+  "verdict": {
+    "name": "conformant_observed_trace",
+    "reasons": []
+  }
+}

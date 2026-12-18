@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+actionlint
+shellcheck .github/scripts/*.sh actions/*/*.sh

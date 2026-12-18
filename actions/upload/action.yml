@@ -1,0 +1,57 @@
+name: mandateops upload
+description: Upload runs from a downloaded run bundle, in a job apart from the one that ran your tests.
+inputs:
+  version:
+    description: Exact CLI version, X.Y.Z.
+    required: true
+  runs-directory:
+    description: Directory holding mandateops-summary.json and the runs, for example a downloaded artifact.
+    required: true
+  api-url:
+    description: Workspace API base URL; empty uses the CLI's built-in default. An inherited MANDATEOPS_API_URL is ignored.
+    required: false
+    default: ""
+  agent-key:
+    description: Agent key that can record runs, from a secret.
+    required: true
+  upload:
+    description: auto, or required to fail this step unless every run uploads.
+    required: false
+    default: auto
+  sha256:
+    description: SHA-256 of this runner's MandateOps CLI release tarball.
+    required: false
+    default: ""
+  release-url:
+    description: Download URL template with {version} and {file}; empty uses the default.
+    required: false
+    default: ""
+outputs:
+  upload-status:
+    description: Same values as the run action's upload-status.
+    value: ${{ steps.upload.outputs.upload-status }}
+  dashboard-url:
+    description: The last dashboard URL returned by the API, when uploaded.
+    value: ${{ steps.upload.outputs.dashboard-url }}
+runs:
+  using: composite
+  steps:
+    - id: setup
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}/../setup
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_SHA256: ${{ inputs.sha256 }}
+        INPUT_RELEASE_URL: ${{ inputs.release-url }}
+      run: '"$ACTION_PATH/setup.sh"'
+    - id: upload
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_UPLOAD: ${{ inputs.upload }}
+        INPUT_API_URL: ${{ inputs.api-url }}
+        MANDATEOPS_API_KEY: ${{ inputs.agent-key }}
+        MANDATEOPS_BIN: ${{ steps.setup.outputs.path }}
+        SUMMARY: ${{ inputs.runs-directory }}/mandateops-summary.json
+        RUNS_DIRECTORY: ${{ inputs.runs-directory }}
+      run: '"$ACTION_PATH/../lib/upload.sh"'

@@ -1,0 +1,13 @@
+{
+  "action": "submit_payout",
+  "elapsed_ms": 0,
+  "outcome": {
+    "body": {
+      "declared_by": "test",
+      "provider_payment": "pay_d949e234fb944477af6ac6e28b76b9fd"
+    },
+    "result": "response"
+  },
+  "requests": 1,
+  "started_ms": 78
+}

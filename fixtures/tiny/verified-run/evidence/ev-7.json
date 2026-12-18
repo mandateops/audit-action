@@ -1,0 +1,13 @@
+{
+  "action": "await_provider_committed",
+  "elapsed_ms": 55,
+  "outcome": {
+    "body": {
+      "effectId": "63f3368c-a90b-435e-89ca-527fa5c8521c",
+      "state": "committed"
+    },
+    "result": "response"
+  },
+  "requests": 2,
+  "started_ms": 67
+}

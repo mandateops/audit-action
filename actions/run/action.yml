@@ -1,0 +1,126 @@
+name: mandateops audit
+description: Run your payout tests with mandateops, keep the evidence as an artifact and fail on the results you choose. It never holds an agent key; upload from a separate job with the upload action.
+inputs:
+  version:
+    description: Exact CLI version, X.Y.Z.
+    required: true
+  command:
+    description: Your test command, for example "bun test audit/". Runs under bash -euo pipefail, without the agent key.
+    required: true
+  working-directory:
+    description: Where the command runs, inside the workspace.
+    required: false
+    default: "."
+  runs-directory:
+    description: Where runs are written; must be empty and outside working-directory. Defaults to the runner's temp directory.
+    required: false
+    default: ""
+  expected-runs:
+    description: How many runs the command should make; any other count fails the job.
+    required: false
+    default: ""
+  fail-on:
+    description: Comma-separated results that fail the job when any run has one.
+    required: false
+    default: violation,unknown,operational_failure
+  artifact-name:
+    description: Name of the run bundle artifact; the default is unique per job, matrix leg and attempt.
+    required: false
+    default: ""
+  artifact-retention-days:
+    description: Days to keep the run bundle.
+    required: false
+    default: "14"
+  sha256:
+    description: SHA-256 of this runner's MandateOps CLI release tarball.
+    required: false
+    default: ""
+  archive:
+    description: Path to a local MandateOps CLI release tarball instead of downloading one.
+    required: false
+    default: ""
+  release-url:
+    description: Download URL template with {version} and {file}; empty uses the default.
+    required: false
+    default: ""
+outputs:
+  verdict:
+    description: Worst result across runs, or none.
+    value: ${{ steps.run.outputs.verdict }}
+  run-ids:
+    description: JSON array of run ids.
+    value: ${{ steps.run.outputs.run-ids }}
+  summary-path:
+    description: Path of mandateops-summary.json.
+    value: ${{ steps.run.outputs.summary-path }}
+  record-paths:
+    description: JSON array of run.json paths, the records `mandateops upload` sends to the dashboard.
+    value: ${{ steps.run.outputs.record-paths }}
+  artifact-url:
+    description: Link to the run bundle artifact.
+    value: ${{ steps.artifact.outputs.artifact-url }}
+  artifact-name:
+    description: Name of the run bundle artifact, for the upload job to download.
+    value: ${{ steps.name.outputs.artifact-name }}
+runs:
+  using: composite
+  steps:
+    - id: setup
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}/../setup
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_SHA256: ${{ inputs.sha256 }}
+        INPUT_ARCHIVE: ${{ inputs.archive }}
+        INPUT_RELEASE_URL: ${{ inputs.release-url }}
+      run: '"$ACTION_PATH/setup.sh"'
+    - id: run
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        INPUT_RUNS_DIRECTORY: ${{ inputs.runs-directory }}
+        INPUT_EXPECTED_RUNS: ${{ inputs.expected-runs }}
+      run: '"$ACTION_PATH/run.sh"'
+    - id: name
+      if: always() && steps.run.outputs.runs-directory != ''
+      shell: bash
+      env:
+        ARTIFACT_NAME: ${{ inputs.artifact-name != '' && inputs.artifact-name || format('mandateops-runs-{0}-{1}', github.job, strategy.job-index) }}
+      run: echo "artifact-name=$ARTIFACT_NAME" >>"$GITHUB_OUTPUT"
+    - id: artifact
+      if: always() && steps.run.outputs.runs-directory != ''
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      with:
+        name: ${{ steps.name.outputs.artifact-name }}
+        # A re-run replaces the bundle of the same name.
+        overwrite: true
+        # Session secrets and the system's own logs stay out of the bundle.
+        path: |
+          ${{ steps.run.outputs.runs-directory }}
+          !${{ steps.run.outputs.runs-directory }}/**/settings.env
+          !${{ steps.run.outputs.runs-directory }}/**/compose.log
+        retention-days: ${{ inputs.artifact-retention-days }}
+        include-hidden-files: false
+        if-no-files-found: warn
+    - id: report
+      if: always() && steps.run.outputs.summary-path != ''
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        SUMMARY: ${{ steps.run.outputs.summary-path }}
+        ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+        CLI_VERSION: ${{ steps.setup.outputs.version }}
+      run: '"$ACTION_PATH/report.sh"'
+    - id: verdict
+      if: always() && steps.setup.outcome == 'success'
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        VERDICT: ${{ steps.run.outputs.verdict }}
+        CLASSES: ${{ steps.run.outputs.classes }}
+        EXPECTED_RUNS_MET: ${{ steps.run.outputs.expected-runs-met }}
+        COMMAND_EXIT_CODE: ${{ steps.run.outputs.command-exit-code }}
+      run: '"$ACTION_PATH/verdict.sh"'

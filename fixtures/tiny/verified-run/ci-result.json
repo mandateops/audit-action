@@ -1,0 +1,100 @@
+{
+  "assumption": "No effect is assumed to commit later than 11000 ms after the last one observed",
+  "assurance": "backend_and_provider",
+  "authorisation": "test-declared",
+  "ci_passed": true,
+  "financial_profile": "payout-commitment",
+  "properties": [
+    {
+      "property": "instruction_binding",
+      "required": true,
+      "result": "satisfied"
+    },
+    {
+      "property": "commitment_retention",
+      "required": true,
+      "result": "satisfied"
+    },
+    {
+      "property": "retry_identity",
+      "required": true,
+      "result": "satisfied"
+    },
+    {
+      "property": "effect_within_authorisation",
+      "required": true,
+      "result": "satisfied"
+    },
+    {
+      "property": "reconciliation_consistency",
+      "required": true,
+      "result": "satisfied"
+    }
+  ],
+  "report_published": true,
+  "run_id": "sdk-974ffb01-4215-4e7e",
+  "test_status": "passed",
+  "verdict": {
+    "properties": [
+      {
+        "property": "instruction_binding",
+        "status": {
+          "result": "satisfied"
+        },
+        "version": 2
+      },
+      {
+        "property": "commitment_retention",
+        "status": {
+          "result": "satisfied"
+        },
+        "version": 2
+      },
+      {
+        "property": "retry_identity",
+        "status": {
+          "result": "satisfied"
+        },
+        "version": 2
+      },
+      {
+        "property": "effect_within_authorisation",
+        "status": {
+          "result": "satisfied"
+        },
+        "version": 1
+      },
+      {
+        "property": "reconciliation_consistency",
+        "status": {
+          "result": "satisfied"
+        },
+        "version": 2
+      }
+    ],
+    "property_contracts": 3,
+    "provenance": {
+      "checker_version": "0.1.0",
+      "mapping": {
+        "name": "test-session",
+        "version": 1
+      },
+      "property_catalogue_version": 3,
+      "raw_run_sha256": "1564091686bb841724f03779e01803393f8c4a135706a1e96c999405cb42a1ba",
+      "run_id": "sdk-974ffb01-4215-4e7e"
+    },
+    "quiescence": {
+      "lease_ms": 1000,
+      "retry_delay_ms": 1000,
+      "window_ms": 11000
+    },
+    "stimuli": [
+      {
+        "exercised": true,
+        "required": true,
+        "stimulus": "proxy_cut"
+      }
+    ],
+    "verdict": "conformant_observed_trace"
+  }
+}

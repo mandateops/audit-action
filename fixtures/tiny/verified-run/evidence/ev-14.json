@@ -1,0 +1,67 @@
+{
+  "action": "await_backend_unknown",
+  "elapsed_ms": 0,
+  "outcome": {
+    "body": {
+      "complete": true,
+      "consistency": "commit_order",
+      "events": [
+        {
+          "flow": {
+            "account": "payer-1",
+            "amount": "10000"
+          },
+          "kind": "reserved"
+        },
+        {
+          "attempt": "1",
+          "key": "b78899ca-3293-49f7-a06c-f34900a92c4b",
+          "kind": "submitted",
+          "terms": {
+            "account": "payer-1",
+            "agent": "agent-1",
+            "amount": "10000",
+            "asset": "synthetic-usd",
+            "currency": "USD",
+            "delegation": "delegation-1",
+            "destination": "supplier-1",
+            "network": "synthetic-bank-rail",
+            "payment": "pay_d949e234fb944477af6ac6e28b76b9fd",
+            "tenant": "tenant-1"
+          }
+        },
+        {
+          "attempt": "1",
+          "effectId": null,
+          "endedBy": "connection_lost",
+          "kind": "outcome",
+          "result": "unknown"
+        }
+      ],
+      "payout": {
+        "attempts": 1,
+        "committed": null,
+        "effectId": null,
+        "instruction": {
+          "account": "payer-1",
+          "agent": "agent-1",
+          "amount": "10000",
+          "asset": "synthetic-usd",
+          "currency": "USD",
+          "delegation": "delegation-1",
+          "destination": "supplier-1",
+          "network": "synthetic-bank-rail",
+          "payment": "order-1",
+          "tenant": "tenant-1"
+        },
+        "providerPayment": "pay_d949e234fb944477af6ac6e28b76b9fd",
+        "state": "unknown"
+      },
+      "source": "adapter",
+      "units": "minor"
+    },
+    "result": "response"
+  },
+  "requests": 1,
+  "started_ms": 205
+}

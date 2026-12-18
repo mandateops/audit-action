@@ -1,0 +1,17 @@
+{
+  "action": "proxy_cut",
+  "elapsed_ms": 1,
+  "outcome": {
+    "body": {
+      "Logger": {},
+      "enabled": false,
+      "listen": "[::]:8666",
+      "name": "provider",
+      "toxics": [],
+      "upstream": "provider:8080"
+    },
+    "result": "response"
+  },
+  "requests": 1,
+  "started_ms": 127
+}

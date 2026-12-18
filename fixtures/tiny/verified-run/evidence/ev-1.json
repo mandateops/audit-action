@@ -1,0 +1,15 @@
+{
+  "action": "probe_process_control",
+  "elapsed_ms": 25,
+  "outcome": {
+    "body": {
+      "containers": [
+        "1919e0884e86"
+      ],
+      "service": "settle-worker"
+    },
+    "result": "response"
+  },
+  "requests": 1,
+  "started_ms": 0
+}

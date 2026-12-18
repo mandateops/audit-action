@@ -1,0 +1,296 @@
+name: MandateOps audit
+
+on:
+  workflow_call:
+    inputs:
+      mode:
+        description: "Execution mode: local or hosted."
+        required: false
+        type: string
+        default: local
+      command:
+        description: "Local test command, run from working-directory."
+        required: false
+        type: string
+        default: ""
+      compose-file:
+        description: "Optional Compose file, relative to the caller workspace."
+        required: false
+        type: string
+        default: ""
+      start-command:
+        description: "Optional backend start command, run from the caller workspace."
+        required: false
+        type: string
+        default: ""
+      scenarios:
+        description: "Comma-separated hosted scenario names."
+        required: false
+        type: string
+        default: ""
+      working-directory:
+        description: "Directory for the local test command, inside the caller workspace."
+        required: false
+        type: string
+        default: "."
+      cli-version:
+        description: "Exact npm CLI version shipped by this release."
+        required: false
+        type: string
+        default: "0.7.31"
+      runner:
+        description: "Hosted runner requested from MandateOps."
+        required: false
+        type: string
+        default: github-actions
+      fail-on:
+        description: "Verdict that fails the workflow; FAIL is the default."
+        required: false
+        type: string
+        default: FAIL
+    secrets:
+      api-key:
+        description: "MandateOps API key for hosted runs or uploading local evidence."
+        required: false
+    outputs:
+      verdict:
+        description: "The final MandateOps verdict."
+        value: ${{ jobs.result.outputs.verdict }}
+      run-id:
+        description: "The local run id or hosted job id(s)."
+        value: ${{ jobs.result.outputs.run-id }}
+      dashboard-url:
+        description: "The dashboard URL, when available."
+        value: ${{ jobs.result.outputs.dashboard-url }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mandateops-audit-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  local:
+    if: inputs.mode == 'local'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      verdict: ${{ steps.run.outputs.verdict }}
+      run-id: ${{ steps.run.outputs.run-ids }}
+      command-exit-code: ${{ steps.run.outputs.command-exit-code }}
+      artifact-name: ${{ steps.artifact-name.outputs.name }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: mandateops/audit-action
+          ref: ${{ github.workflow_sha }}
+          path: ${{ runner.temp }}/mandateops-audit-action
+          persist-credentials: false
+          sparse-checkout: |
+            actions
+            .github/scripts
+      - name: Install CLI
+        env:
+          INSTALL_SCRIPT: ${{ runner.temp }}/mandateops-audit-action/.github/scripts/install-cli.sh
+          CLI_VERSION: ${{ inputs.cli-version }}
+          CLI_INTEGRITY: sha512-EAJHojPef99z75JGaJ8zbgkjjBopf96yJJ7j9kGqemJWiTNQAn8xqAS5df0Vw3/HJASAFruhcmAVYv9clHgcfA==
+        run: bash "$INSTALL_SCRIPT"
+      - name: Start backend
+        env:
+          START_SCRIPT: ${{ runner.temp }}/mandateops-audit-action/.github/scripts/start-backend.sh
+          COMPOSE_FILE: ${{ inputs.compose-file }}
+          START_COMMAND: ${{ inputs.start-command }}
+        run: bash "$START_SCRIPT"
+      - id: run
+        name: Run local suite
+        shell: bash
+        env:
+          ACTION_PATH: ${{ runner.temp }}/mandateops-audit-action/actions/run
+          INPUT_COMMAND: ${{ inputs.command }}
+          INPUT_WORKING_DIRECTORY: ${{ inputs.working-directory }}
+          INPUT_EXPECTED_RUNS: ""
+        run: |
+          [[ -n "$INPUT_COMMAND" ]] || { echo "command is required in local mode" >&2; exit 1; }
+          "$ACTION_PATH/run.sh"
+      - name: Report local suite
+        if: always() && steps.run.outputs.summary-path != ''
+        env:
+          ACTION_PATH: ${{ runner.temp }}/mandateops-audit-action/actions/run
+          SUMMARY: ${{ steps.run.outputs.summary-path }}
+          CLI_VERSION: ${{ inputs.cli-version }}
+        run: bash "$ACTION_PATH/report.sh"
+      - name: Enforce verdict
+        if: always() && steps.run.outputs.summary-path != ''
+        env:
+          ACTION_PATH: ${{ runner.temp }}/mandateops-audit-action/actions/run
+          INPUT_FAIL_ON: ${{ inputs.fail-on }}
+          VERDICT: ${{ steps.run.outputs.verdict }}
+          CLASSES: ${{ steps.run.outputs.classes }}
+          EXPECTED_RUNS_MET: ${{ steps.run.outputs.expected-runs-met }}
+          COMMAND_EXIT_CODE: ${{ steps.run.outputs.command-exit-code }}
+        run: |
+          if [[ "${INPUT_FAIL_ON^^}" == FAIL ]]; then
+            INPUT_FAIL_ON=violation,unknown,operational_failure
+          fi
+          export INPUT_FAIL_ON
+          bash "$ACTION_PATH/verdict.sh"
+      - id: artifact-name
+        if: always() && steps.run.outputs.runs-directory != ''
+        env:
+          NAME: mandateops-runs-${{ github.run_id }}-${{ github.run_attempt }}
+        run: echo "name=$NAME" >>"$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && steps.run.outputs.runs-directory != ''
+        with:
+          name: ${{ steps.artifact-name.outputs.name }}
+          path: ${{ steps.run.outputs.runs-directory }}
+          retention-days: 14
+          include-hidden-files: false
+          if-no-files-found: error
+      - name: Stop backend
+        if: always()
+        env:
+          COMPOSE_FILE: ${{ inputs.compose-file }}
+        run: |
+          if [[ -n "$COMPOSE_FILE" ]]; then
+            docker compose -f "$COMPOSE_FILE" down --volumes --remove-orphans || true
+          fi
+
+  hosted:
+    if: inputs.mode == 'hosted'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      verdict: ${{ steps.hosted.outputs.verdict }}
+      run-id: ${{ steps.hosted.outputs.run-id }}
+      dashboard-url: ${{ steps.hosted.outputs.dashboard-url }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: mandateops/audit-action
+          ref: ${{ github.workflow_sha }}
+          path: ${{ runner.temp }}/mandateops-audit-action
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Install CLI
+        env:
+          INSTALL_SCRIPT: ${{ runner.temp }}/mandateops-audit-action/.github/scripts/install-cli.sh
+          CLI_VERSION: ${{ inputs.cli-version }}
+          CLI_INTEGRITY: sha512-EAJHojPef99z75JGaJ8zbgkjjBopf96yJJ7j9kGqemJWiTNQAn8xqAS5df0Vw3/HJASAFruhcmAVYv9clHgcfA==
+        run: bash "$INSTALL_SCRIPT"
+      - id: hosted
+        name: Submit hosted suite
+        env:
+          MANDATEOPS_API_KEY: ${{ secrets.api-key }}
+          SCENARIOS: ${{ inputs.scenarios }}
+          RUNNER: ${{ inputs.runner }}
+          HOSTED_SCRIPT: ${{ runner.temp }}/mandateops-audit-action/.github/scripts/hosted.sh
+        run: bash "$HOSTED_SCRIPT"
+
+  upload:
+    if: always() && inputs.mode == 'local' && needs.local.result != 'cancelled' && needs.local.outputs.artifact-name != ''
+    needs: local
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      dashboard-url: ${{ steps.upload.outputs.dashboard-url }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ needs.local.outputs.artifact-name }}
+          path: runs
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: mandateops/audit-action
+          ref: ${{ github.workflow_sha }}
+          path: ${{ runner.temp }}/mandateops-audit-action
+          persist-credentials: false
+          sparse-checkout: |
+            actions
+            .github/scripts
+      - name: Install CLI
+        env:
+          INSTALL_SCRIPT: ${{ runner.temp }}/mandateops-audit-action/.github/scripts/install-cli.sh
+          CLI_VERSION: ${{ inputs.cli-version }}
+          CLI_INTEGRITY: sha512-EAJHojPef99z75JGaJ8zbgkjjBopf96yJJ7j9kGqemJWiTNQAn8xqAS5df0Vw3/HJASAFruhcmAVYv9clHgcfA==
+        run: bash "$INSTALL_SCRIPT"
+      - id: upload
+        env:
+          ACTION_PATH: ${{ runner.temp }}/mandateops-audit-action/actions/run
+          INPUT_UPLOAD: auto
+          INPUT_API_URL: ""
+          MANDATEOPS_API_KEY: ${{ secrets.api-key }}
+          MANDATEOPS_BIN: mandateops
+          SUMMARY: runs/mandateops-summary.json
+          RUNS_DIRECTORY: runs
+        run: bash "$ACTION_PATH/../lib/upload.sh"
+
+  result:
+    if: always()
+    needs: [local, hosted, upload]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      verdict: ${{ steps.result.outputs.verdict }}
+      run-id: ${{ steps.result.outputs.run-id }}
+      dashboard-url: ${{ steps.result.outputs.dashboard-url }}
+    steps:
+      - id: result
+        env:
+          MODE: ${{ inputs.mode }}
+          LOCAL_RESULT: ${{ needs.local.result }}
+          LOCAL_VERDICT: ${{ needs.local.outputs.verdict }}
+          LOCAL_RUN_ID: ${{ needs.local.outputs.run-id }}
+          LOCAL_COMMAND_EXIT: ${{ needs.local.outputs.command-exit-code }}
+          HOSTED_RESULT: ${{ needs.hosted.result }}
+          HOSTED_VERDICT: ${{ needs.hosted.outputs.verdict }}
+          HOSTED_RUN_ID: ${{ needs.hosted.outputs.run-id }}
+          HOSTED_URL: ${{ needs.hosted.outputs.dashboard-url }}
+          UPLOAD_URL: ${{ needs.upload.outputs.dashboard-url }}
+          FAIL_ON: ${{ inputs.fail-on }}
+        run: |
+          set -euo pipefail
+          summary_text() {
+            sed -e 's/[\\`*_{}<>|#\[\]]/\\&/g' -e 's/\r//g' | tr '\n' ' '
+          }
+          if [[ "$MODE" == hosted ]]; then
+            verdict="$HOSTED_VERDICT"
+            run_id="$HOSTED_RUN_ID"
+            url="$HOSTED_URL"
+            [[ "$HOSTED_RESULT" == success ]] || exit 1
+          else
+            verdict="$LOCAL_VERDICT"
+            run_id="$(jq -r 'join(",")' <<<"${LOCAL_RUN_ID:-[]}")"
+            url="$UPLOAD_URL"
+            [[ "$LOCAL_RESULT" == success || "$LOCAL_RESULT" == failure ]] || exit 1
+            [[ -n "$verdict" && "${LOCAL_COMMAND_EXIT:-1}" == 0 ]] || exit 1
+          fi
+          [[ -n "$verdict" ]] || verdict=unknown
+          [[ -n "$url" ]] || url=https://app.getmandateops.com
+          {
+            echo "## MandateOps audit"
+            echo
+            echo "- Verdict: \`$(printf '%s' "$verdict" | summary_text)\`"
+            echo "- Run: \`$(printf '%s' "$run_id" | summary_text)\`"
+            echo "- Dashboard URL: $(printf '%s' "$url" | summary_text)"
+          } >>"$GITHUB_STEP_SUMMARY"
+          {
+            echo "verdict=$verdict"
+            echo "run-id=$run_id"
+            echo "dashboard-url=$url"
+          } >>"$GITHUB_OUTPUT"
+          case "${FAIL_ON^^}" in
+            FAIL) [[ "$verdict" == conformant ]] || exit 1 ;;
+            *) [[ "$verdict" != "$FAIL_ON" ]] || exit 1 ;;
+          esac
