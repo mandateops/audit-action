@@ -48,6 +48,11 @@ on:
         required: false
         type: string
         default: FAIL
+      action-ref:
+        description: "Commit of this workflow, as pinned in the caller's uses line; needed when calling from another repository."
+        required: false
+        type: string
+        default: ""
     secrets:
       api-key:
         description: "MandateOps API key for hosted runs or uploading local evidence."
@@ -89,21 +94,21 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: mandateops/audit-action
-          ref: ${{ github.workflow_sha }}
-          path: ${{ runner.temp }}/mandateops-audit-action
+          ref: ${{ inputs.action-ref || github.workflow_sha }}
+          path: .mandateops-audit-action
           persist-credentials: false
           sparse-checkout: |
             actions
             .github/scripts
       - name: Install CLI
         env:
-          INSTALL_SCRIPT: ${{ runner.temp }}/mandateops-audit-action/.github/scripts/install-cli.sh
+          INSTALL_SCRIPT: ${{ github.workspace }}/.mandateops-audit-action/.github/scripts/install-cli.sh
           CLI_VERSION: ${{ inputs.cli-version }}
           CLI_INTEGRITY: sha512-Cm/vjyNV0zKxCMilIFi2hALCQ9MxWk066ALj3ZxA0luE7R7ddl+BbtRcqmXgOR8BX+E0P71nPq65KwMopVaCeA==
         run: bash "$INSTALL_SCRIPT"
       - name: Start backend
         env:
-          START_SCRIPT: ${{ runner.temp }}/mandateops-audit-action/.github/scripts/start-backend.sh
+          START_SCRIPT: ${{ github.workspace }}/.mandateops-audit-action/.github/scripts/start-backend.sh
           COMPOSE_FILE: ${{ inputs.compose-file }}
           START_COMMAND: ${{ inputs.start-command }}
         run: bash "$START_SCRIPT"
@@ -111,7 +116,7 @@ jobs:
         name: Run local suite
         shell: bash
         env:
-          ACTION_PATH: ${{ runner.temp }}/mandateops-audit-action/actions/run
+          ACTION_PATH: ${{ github.workspace }}/.mandateops-audit-action/actions/run
           INPUT_COMMAND: ${{ inputs.command }}
           INPUT_WORKING_DIRECTORY: ${{ inputs.working-directory }}
           INPUT_EXPECTED_RUNS: ""
@@ -121,14 +126,14 @@ jobs:
       - name: Report local suite
         if: always() && steps.run.outputs.summary-path != ''
         env:
-          ACTION_PATH: ${{ runner.temp }}/mandateops-audit-action/actions/run
+          ACTION_PATH: ${{ github.workspace }}/.mandateops-audit-action/actions/run
           SUMMARY: ${{ steps.run.outputs.summary-path }}
           CLI_VERSION: ${{ inputs.cli-version }}
         run: bash "$ACTION_PATH/report.sh"
       - name: Enforce verdict
         if: always() && steps.run.outputs.summary-path != ''
         env:
-          ACTION_PATH: ${{ runner.temp }}/mandateops-audit-action/actions/run
+          ACTION_PATH: ${{ github.workspace }}/.mandateops-audit-action/actions/run
           INPUT_FAIL_ON: ${{ inputs.fail-on }}
           VERDICT: ${{ steps.run.outputs.verdict }}
           CLASSES: ${{ steps.run.outputs.classes }}
@@ -176,13 +181,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: mandateops/audit-action
-          ref: ${{ github.workflow_sha }}
-          path: ${{ runner.temp }}/mandateops-audit-action
+          ref: ${{ inputs.action-ref || github.workflow_sha }}
+          path: .mandateops-audit-action
           persist-credentials: false
           sparse-checkout: .github/scripts
       - name: Install CLI
         env:
-          INSTALL_SCRIPT: ${{ runner.temp }}/mandateops-audit-action/.github/scripts/install-cli.sh
+          INSTALL_SCRIPT: ${{ github.workspace }}/.mandateops-audit-action/.github/scripts/install-cli.sh
           CLI_VERSION: ${{ inputs.cli-version }}
           CLI_INTEGRITY: sha512-Cm/vjyNV0zKxCMilIFi2hALCQ9MxWk066ALj3ZxA0luE7R7ddl+BbtRcqmXgOR8BX+E0P71nPq65KwMopVaCeA==
         run: bash "$INSTALL_SCRIPT"
@@ -192,7 +197,7 @@ jobs:
           MANDATEOPS_API_KEY: ${{ secrets.api-key }}
           SCENARIOS: ${{ inputs.scenarios }}
           RUNNER: ${{ inputs.runner }}
-          HOSTED_SCRIPT: ${{ runner.temp }}/mandateops-audit-action/.github/scripts/hosted.sh
+          HOSTED_SCRIPT: ${{ github.workspace }}/.mandateops-audit-action/.github/scripts/hosted.sh
         run: bash "$HOSTED_SCRIPT"
 
   upload:
@@ -212,21 +217,21 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: mandateops/audit-action
-          ref: ${{ github.workflow_sha }}
-          path: ${{ runner.temp }}/mandateops-audit-action
+          ref: ${{ inputs.action-ref || github.workflow_sha }}
+          path: .mandateops-audit-action
           persist-credentials: false
           sparse-checkout: |
             actions
             .github/scripts
       - name: Install CLI
         env:
-          INSTALL_SCRIPT: ${{ runner.temp }}/mandateops-audit-action/.github/scripts/install-cli.sh
+          INSTALL_SCRIPT: ${{ github.workspace }}/.mandateops-audit-action/.github/scripts/install-cli.sh
           CLI_VERSION: ${{ inputs.cli-version }}
           CLI_INTEGRITY: sha512-Cm/vjyNV0zKxCMilIFi2hALCQ9MxWk066ALj3ZxA0luE7R7ddl+BbtRcqmXgOR8BX+E0P71nPq65KwMopVaCeA==
         run: bash "$INSTALL_SCRIPT"
       - id: upload
         env:
-          ACTION_PATH: ${{ runner.temp }}/mandateops-audit-action/actions/run
+          ACTION_PATH: ${{ github.workspace }}/.mandateops-audit-action/actions/run
           INPUT_UPLOAD: auto
           INPUT_API_URL: ""
           MANDATEOPS_API_KEY: ${{ secrets.api-key }}

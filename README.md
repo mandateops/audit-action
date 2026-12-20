@@ -14,6 +14,8 @@ The workflow does not replace the caller's tests. A result is limited by the tes
 jobs:
   mandateops:
     uses: mandateops/audit-action/.github/workflows/audit.yml@v1
+    with:
+      action-ref: v1
     secrets:
       api-key: ${{ secrets.MANDATEOPS_API_KEY }}
 ```
@@ -29,6 +31,7 @@ jobs:
 | `cli-version` | `0.7.33` | Exact npm CLI release. |
 | `runner` | `github-actions` | Hosted runner selection. |
 | `fail-on` | `FAIL` | Verdict that fails the workflow. |
+| `action-ref` | this repository's run commit | Commit of this workflow. Set it to the SHA in your `uses:` line, because a called workflow cannot read its own commit. |
 
 | Output | Description |
 | --- | --- |
