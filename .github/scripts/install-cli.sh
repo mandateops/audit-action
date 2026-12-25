@@ -17,5 +17,5 @@ actual="$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)"
 npm install --global --ignore-scripts --no-audit --no-fund "$PWD/$tarball" >/dev/null
 # A release build reports its version followed by its 12-character build id.
 installed="$(mandateops version)"
-[[ "$installed" =~ ^${version//./\\.}(-[0-9a-f]{12})?$ ]] || { echo "installed CLI version $installed does not match $version" >&2; exit 1; }
+[[ "$installed" =~ ^${version//./\\.}( \(build [0-9a-f]{12}\)|-[0-9a-f]{12})?$ ]] || { echo "installed CLI version $installed does not match $version" >&2; exit 1; }
 echo "mandateops $version installed from an integrity-verified npm package"
