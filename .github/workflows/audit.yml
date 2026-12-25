@@ -104,7 +104,7 @@ jobs:
         env:
           INSTALL_SCRIPT: ${{ github.workspace }}/.mandateops-audit-action/.github/scripts/install-cli.sh
           CLI_VERSION: ${{ inputs.cli-version }}
-          CLI_INTEGRITY: sha512-p0/HGWmjmHTbdyWush9p79UQfXBjDySVLjSClbM6sHKWqLuA4LGqGd6wxutOAtm+IjzWbF8TVQUMYNDQJMXADA==
+          CLI_INTEGRITY: sha512-mBGG4MBnfN8SSmnIT0wz6kPM3xHJ6vwM9hqp9j9/C2VxgIP56Rk8AHdr7k54zRvHwaWFaOgBRO6zbm06BEphSw==
         run: bash "$INSTALL_SCRIPT"
       - name: Start backend
         env:
@@ -189,7 +189,7 @@ jobs:
         env:
           INSTALL_SCRIPT: ${{ github.workspace }}/.mandateops-audit-action/.github/scripts/install-cli.sh
           CLI_VERSION: ${{ inputs.cli-version }}
-          CLI_INTEGRITY: sha512-p0/HGWmjmHTbdyWush9p79UQfXBjDySVLjSClbM6sHKWqLuA4LGqGd6wxutOAtm+IjzWbF8TVQUMYNDQJMXADA==
+          CLI_INTEGRITY: sha512-mBGG4MBnfN8SSmnIT0wz6kPM3xHJ6vwM9hqp9j9/C2VxgIP56Rk8AHdr7k54zRvHwaWFaOgBRO6zbm06BEphSw==
         run: bash "$INSTALL_SCRIPT"
       - id: hosted
         name: Submit hosted suite
@@ -227,7 +227,7 @@ jobs:
         env:
           INSTALL_SCRIPT: ${{ github.workspace }}/.mandateops-audit-action/.github/scripts/install-cli.sh
           CLI_VERSION: ${{ inputs.cli-version }}
-          CLI_INTEGRITY: sha512-p0/HGWmjmHTbdyWush9p79UQfXBjDySVLjSClbM6sHKWqLuA4LGqGd6wxutOAtm+IjzWbF8TVQUMYNDQJMXADA==
+          CLI_INTEGRITY: sha512-mBGG4MBnfN8SSmnIT0wz6kPM3xHJ6vwM9hqp9j9/C2VxgIP56Rk8AHdr7k54zRvHwaWFaOgBRO6zbm06BEphSw==
         run: bash "$INSTALL_SCRIPT"
       - id: upload
         env:
