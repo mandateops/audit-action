@@ -1,0 +1,1 @@
+{"capabilities":["BPF","PERFMON","SYS_PTRACE","DAC_READ_SEARCH","CHECKPOINT_RESTORE","SYS_RESOURCE","NET_RAW"],"limits":{"cpus":null,"memory":null,"helper_memory":null}}

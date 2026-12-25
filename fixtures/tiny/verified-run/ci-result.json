@@ -1,92 +1,136 @@
 {
-  "assumption": "No effect is assumed to commit later than 11000 ms after the last one observed",
-  "assurance": "backend_and_provider",
+  "assumption": "No effect is assumed to commit later than 1000 ms after the last one observed",
+  "assurance": "money_out_only_commitments_not_checked",
   "authorisation": "test-declared",
+  "checks": [
+    {
+      "check": "provider-outcome",
+      "status": "passed"
+    }
+  ],
   "ci_passed": true,
-  "financial_profile": "payout-commitment",
+  "financial_profile": "payout-effects-only",
+  "headline": "Inconclusive (provider outcome only): test passed; payment history not read\n\nNot checked:      backend outcome, backend records, reservations\nHosted run:       no verdict, not a pass; payment history not read\nObservation:      1 s quiet window, bound 4 s\nProvider:         Payment provider (lab)\nProvider flow:    2 payout attempts, 0 status lookups, 0 declared steps\nRecord:           saved locally, not uploaded\n\nTest environment: no real money is paid or charged; real provider settlement is not covered.\n",
   "properties": [
     {
       "property": "instruction_binding",
-      "required": true,
-      "result": "satisfied"
+      "required": false,
+      "result": "not_applicable"
     },
     {
       "property": "commitment_retention",
-      "required": true,
-      "result": "satisfied"
+      "required": false,
+      "result": "not_applicable"
     },
     {
       "property": "retry_identity",
-      "required": true,
-      "result": "satisfied"
+      "required": false,
+      "result": "not_applicable"
     },
     {
       "property": "effect_within_authorisation",
-      "required": true,
-      "result": "satisfied"
+      "required": false,
+      "result": "not_applicable"
     },
     {
       "property": "reconciliation_consistency",
+      "required": false,
+      "result": "not_applicable"
+    },
+    {
+      "property": "external_outcome",
       "required": true,
       "result": "satisfied"
     }
   ],
-  "report_published": true,
-  "run_id": "sdk-974ffb01-4215-4e7e",
+  "record_sealed": true,
+  "run_id": "sdk-421110a8-ccbf-442a",
+  "scope": {
+    "checks": [
+      {
+        "check": "provider-outcome",
+        "status": "passed"
+      }
+    ],
+    "not_checked": [
+      "backend-outcome",
+      "backend-records",
+      "commitment"
+    ]
+  },
   "test_status": "passed",
   "verdict": {
+    "faults": [
+      {
+        "fault": "provider_hold",
+        "phases": [
+          "armed",
+          "established",
+          "released"
+        ]
+      },
+      {
+        "after_commit": true,
+        "fault": "proxy_cut",
+        "phases": [
+          "armed",
+          "established",
+          "released"
+        ]
+      }
+    ],
     "properties": [
       {
         "property": "instruction_binding",
         "status": {
-          "result": "satisfied"
-        },
-        "version": 2
+          "result": "not_applicable"
+        }
       },
       {
         "property": "commitment_retention",
         "status": {
-          "result": "satisfied"
-        },
-        "version": 2
+          "result": "not_applicable"
+        }
       },
       {
         "property": "retry_identity",
         "status": {
-          "result": "satisfied"
-        },
-        "version": 2
+          "result": "not_applicable"
+        }
       },
       {
         "property": "effect_within_authorisation",
         "status": {
-          "result": "satisfied"
-        },
-        "version": 1
+          "result": "not_applicable"
+        }
       },
       {
         "property": "reconciliation_consistency",
         "status": {
+          "result": "not_applicable"
+        }
+      },
+      {
+        "property": "external_outcome",
+        "status": {
           "result": "satisfied"
-        },
-        "version": 2
+        }
       }
     ],
-    "property_contracts": 3,
     "provenance": {
-      "checker_version": "0.1.0",
+      "build": "0.7.33",
       "mapping": {
-        "name": "test-session",
-        "version": 1
+        "name": "test-session"
       },
-      "property_catalogue_version": 3,
-      "raw_run_sha256": "1564091686bb841724f03779e01803393f8c4a135706a1e96c999405cb42a1ba",
-      "run_id": "sdk-974ffb01-4215-4e7e"
+      "raw_run_sha256": "78ae2f325326f228245b21e49829385a0add90f218a310b06f0058f5493e8d33",
+      "run_id": "sdk-421110a8-ccbf-442a"
     },
     "quiescence": {
-      "lease_ms": 1000,
-      "retry_delay_ms": 1000,
-      "window_ms": 11000
+      "declared": {
+        "lease_ms": 0,
+        "retry_delay_ms": 0
+      },
+      "window_ms": 1000
     },
     "stimuli": [
       {

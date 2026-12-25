@@ -1,1 +1,17 @@
-"proxy_restore"
+{
+  "action": "proxy_restore",
+  "elapsed_ms": 10,
+  "outcome": {
+    "body": {
+      "Logger": {},
+      "enabled": true,
+      "listen": "[::]:8666",
+      "name": "provider",
+      "toxics": [],
+      "upstream": "provider:8080"
+    },
+    "result": "response"
+  },
+  "requests": 1,
+  "started_ms": 389
+}

@@ -1,13 +1,13 @@
 {
-  "action": "probe_provider_barrier",
-  "elapsed_ms": 2,
+  "action": "submit_payout",
+  "elapsed_ms": 0,
   "outcome": {
     "body": {
-      "effectId": null,
-      "state": "idle"
+      "declared_by": "test",
+      "provider_payment": "order-1"
     },
     "result": "response"
   },
   "requests": 1,
-  "started_ms": 30
+  "started_ms": 166
 }

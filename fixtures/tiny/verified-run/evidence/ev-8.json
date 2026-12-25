@@ -1,6 +1,6 @@
 {
   "action": "proxy_cut",
-  "elapsed_ms": 1,
+  "elapsed_ms": 16,
   "outcome": {
     "body": {
       "Logger": {},
@@ -13,5 +13,5 @@
     "result": "response"
   },
   "requests": 1,
-  "started_ms": 127
+  "started_ms": 339
 }

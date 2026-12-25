@@ -1,12 +1,27 @@
 {
-  "action": "arm_provider_hold",
-  "elapsed_ms": 4,
+  "action": "proxy_verify",
+  "elapsed_ms": 7,
   "outcome": {
     "body": {
-      "armed": true
+      "provider": {
+        "Logger": {},
+        "enabled": true,
+        "listen": "[::]:8666",
+        "name": "provider",
+        "toxics": [],
+        "upstream": "provider:8080"
+      },
+      "wise-sandbox": {
+        "Logger": {},
+        "enabled": true,
+        "listen": "[::]:8667",
+        "name": "wise-sandbox",
+        "toxics": [],
+        "upstream": "api.wise-sandbox.com:443"
+      }
     },
     "result": "response"
   },
   "requests": 1,
-  "started_ms": 55
+  "started_ms": 176
 }

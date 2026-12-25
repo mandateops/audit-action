@@ -1,35 +1,24 @@
 {
-  "action": "capture_effects",
-  "elapsed_ms": 3,
-  "outcome": {
-    "body": {
-      "effects": [
-        {
-          "committedAt": "2026-11-05T03:51:18.790723Z",
-          "effectId": "63f3368c-a90b-435e-89ca-527fa5c8521c",
-          "idempotencyScope": "provider-account",
-          "instruction": {
-            "account": "payer-1",
-            "agent": "agent-1",
-            "amount": "10000",
-            "asset": "synthetic-usd",
-            "currency": "USD",
-            "delegation": "delegation-1",
-            "destination": "supplier-1",
-            "network": "synthetic-bank-rail",
-            "payment": "pay_d949e234fb944477af6ac6e28b76b9fd",
-            "tenant": "tenant-1"
-          },
-          "key": "b78899ca-3293-49f7-a06c-f34900a92c4b",
-          "operation": "payout-create",
-          "providerAccount": "lab-backend"
-        }
-      ],
-      "notifications": [],
-      "rejected": []
-    },
-    "result": "response"
+  "attribution": null,
+  "committedAt": "2026-12-25T01:53:52.375404Z",
+  "direction": "out",
+  "effectId": "afcae0e4-e6ba-4365-9245-5972bd530686",
+  "idempotencyScope": "merchant",
+  "instruction": {
+    "account": "main",
+    "agent": "checkout",
+    "amount": "2500",
+    "asset": "zar",
+    "currency": "ZAR",
+    "delegation": "weekly-run",
+    "destination": "supplier-9",
+    "network": "bank",
+    "payment": "order-1",
+    "tenant": "shop"
   },
-  "requests": 1,
-  "started_ms": 12523
+  "key": "pay-order-1",
+  "operation": "payout",
+  "provider": "bank",
+  "providerAccount": "first-run",
+  "reverses": null
 }

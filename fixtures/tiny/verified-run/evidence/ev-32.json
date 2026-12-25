@@ -1,8 +1,0 @@
-{
-  "effectId": "63f3368c-a90b-435e-89ca-527fa5c8521c",
-  "flow": {
-    "account": "payer-1",
-    "amount": "10000"
-  },
-  "kind": "consumed"
-}

@@ -1,18 +1,33 @@
 {
-  "action": "capture_capacity",
-  "elapsed_ms": 0,
+  "action": "read_traffic",
+  "elapsed_ms": 1,
   "outcome": {
     "body": {
-      "available": "90000",
-      "committed": "0",
-      "consistency": "atomic",
-      "consumed": "10000",
-      "payoutsInScope": 1,
-      "source": "adapter",
-      "units": "minor"
+      "direct": 0,
+      "flow": {
+        "ambiguous": [],
+        "expected": 2,
+        "lookups": 0,
+        "omittedRequests": 0,
+        "providers": [
+          {
+            "expected": 2,
+            "lookups": 0,
+            "operation": "payout",
+            "provider": "bank",
+            "steps": 0
+          }
+        ],
+        "steps": 0,
+        "unsupported": []
+      },
+      "omittedRefusals": 0,
+      "proxied": 2,
+      "refused": [],
+      "unrecorded": 0
     },
     "result": "response"
   },
   "requests": 1,
-  "started_ms": 12513
+  "started_ms": 1576
 }

@@ -1,0 +1,72 @@
+services:
+  "payments":
+    environment:
+      "OTEL_EXPORTER_OTLP_ENDPOINT": "http://mandateops-recorder:4318"
+      "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf"
+      "OTEL_TRACES_EXPORTER": "otlp"
+      "OTEL_SERVICE_NAME": "payments"
+      "OTEL_PROPAGATORS": "none"
+      "NODE_OPTIONS": "--require /mandateops-tools/node/load.cjs"
+      "BUN_OPTIONS": "--preload /mandateops-tools/node/codeloc.cjs"
+      "PYTHONPATH": "/mandateops-tools/python"
+      "MANDATEOPS_PROVIDER_ORIGINS": "http://mandateops-provider:8666,http://mandateops-provider-2:8666,http://mandateops-provider-3:8666,http://mandateops-provider-4:8666,http://mandateops-provider-5:8666,http://mandateops-provider-6:8666,http://mandateops-provider-7:8666,http://mandateops-provider-8:8666"
+      "JDK_JAVA_OPTIONS": "-javaagent:/mandateops-tools/java/agent.jar"
+      "OTEL_NODE_RESOURCE_DETECTORS": "env,host,os,process,serviceinstance,container"
+    volumes:
+      - type: volume
+        source: "mandateops-tools"
+        target: /mandateops-tools
+        read_only: true
+    depends_on:
+      "mandateops-tools":
+        condition: service_completed_successfully
+  "mandateops-recorder":
+    image: "mandateops/telemetry:0.164.0-2-mandateops-lab-sdk-421110a8-ccbf-442a-3166393910-app"
+    pull_policy: never
+    user: "501:20"
+    read_only: true
+    command: ["--config=env:MANDATEOPS_TELEMETRY_CONFIG"]
+    environment:
+      MANDATEOPS_TELEMETRY_CONFIG: "receivers: {otlp: {protocols: {http: {endpoint: \"127.0.0.1:14318\"}, grpc: {endpoint: \"127.0.0.1:14317\"}}}}\nprocessors: {batch: {timeout: 1s}}\nexporters: {file: {path: /telemetry/spans.jsonl, rotation: {max_megabytes: 32, max_backups: 1}}}\nservice: {telemetry: {logs: {level: warn}}, pipelines: {traces: {receivers: [otlp], processors: [batch], exporters: [file]}}}\n"
+    volumes:
+      - type: bind
+        source: "/Users/siphamandlamjoli/.gemini/antigravity/brain/6c93af3f-f7a3-4448-9802-57119b31fd3e/scratch/tiny-0733/runs/sdk-421110a8-ccbf-442a/telemetry"
+        target: /telemetry
+  "mandateops-recorder-intake":
+    image: "mandateops/agents:6951782efb73d8fc4a6d3718-mandateops-lab-sdk-421110a8-ccbf-442a-3166393910-app"
+    pull_policy: never
+    user: "501:20"
+    read_only: true
+    entrypoint: ["node", "/agents/node/telemetry-router.cjs"]
+    network_mode: "service:mandateops-recorder"
+    depends_on: ["mandateops-recorder"]
+    environment:
+      MANDATEOPS_PROTOCOL_NOTES: "/telemetry/protocol.jsonl"
+    volumes:
+      - type: bind
+        source: "/Users/siphamandlamjoli/.gemini/antigravity/brain/6c93af3f-f7a3-4448-9802-57119b31fd3e/scratch/tiny-0733/runs/sdk-421110a8-ccbf-442a/telemetry"
+        target: /telemetry
+  "mandateops-tools":
+    image: "mandateops/agents:6951782efb73d8fc4a6d3718-mandateops-lab-sdk-421110a8-ccbf-442a-3166393910-app"
+    pull_policy: never
+    volumes:
+      - type: volume
+        source: "mandateops-tools"
+        target: /out
+  "mandateops-observer-payments":
+    image: "mandateops/capture:0.15.2-1-mandateops-lab-sdk-421110a8-ccbf-442a-3166393910-app"
+    pull_policy: never
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [BPF, PERFMON, SYS_PTRACE, DAC_READ_SEARCH, CHECKPOINT_RESTORE, SYS_RESOURCE, NET_RAW]
+    security_opt: ["seccomp:unconfined", "apparmor:unconfined"]
+    pid: "service:payments"
+    depends_on: ["payments", "mandateops-recorder"]
+    environment:
+      OTEL_EBPF_AUTO_TARGET_EXE: "*"
+      OTEL_EBPF_SERVICE_NAME: "payments"
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: "http://mandateops-recorder:4318/v1/traces"
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_EBPF_OTLP_TRACES_BATCH_TIMEOUT: 1s
+volumes:
+  "mandateops-tools": {}

@@ -1,12 +1,12 @@
 {
-  "action": "probe_process_control",
-  "elapsed_ms": 25,
+  "action": "probe_provider_barrier",
+  "elapsed_ms": 18,
   "outcome": {
     "body": {
-      "containers": [
-        "1919e0884e86"
-      ],
-      "service": "settle-worker"
+      "ambiguous": null,
+      "effectId": null,
+      "key": null,
+      "state": "idle"
     },
     "result": "response"
   },
