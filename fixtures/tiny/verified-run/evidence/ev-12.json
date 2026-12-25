@@ -1,17 +1,1 @@
-{
-  "action": "proxy_restore",
-  "elapsed_ms": 1,
-  "outcome": {
-    "body": {
-      "Logger": {},
-      "enabled": true,
-      "listen": "[::]:8666",
-      "name": "provider",
-      "toxics": [],
-      "upstream": "provider:8080"
-    },
-    "result": "response"
-  },
-  "requests": 1,
-  "started_ms": 143
-}
+"release_provider_hold"

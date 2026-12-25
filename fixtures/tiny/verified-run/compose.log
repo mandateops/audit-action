@@ -1,0 +1,206 @@
+provider-1     | 2026-12-25T01:52:55.439721253Z Test provider ready
+provider-1     | 2026-12-25T01:53:52.385101168Z mo-call {"call":null,"effect":"afcae0e4-e6ba-4365-9245-5972bd530686"}
+provider-1     | 2026-12-25T01:53:52.513069585Z mo-call {"call":null,"effect":"afcae0e4-e6ba-4365-9245-5972bd530686"}
+provider-db-1  | 2026-12-25T01:52:43.658515886Z The files belonging to this database system will be owned by user "postgres".
+provider-db-1  | 2026-12-25T01:52:43.658863761Z This user must also own the server process.
+provider-db-1  | 2026-12-25T01:52:43.658871386Z 
+provider-db-1  | 2026-12-25T01:52:43.664480886Z The database cluster will be initialized with locale "[redacted]".
+provider-db-1  | 2026-12-25T01:52:43.664508970Z The default database encoding has accordingly been set to "UTF8".
+provider-db-1  | 2026-12-25T01:52:43.664513261Z The default text search configuration will be set to "english".
+provider-db-1  | 2026-12-25T01:52:43.664515095Z 
+provider-db-1  | 2026-12-25T01:52:43.664516011Z Data page checksums are disabled.
+provider-db-1  | 2026-12-25T01:52:43.665483928Z 
+provider-db-1  | 2026-12-25T01:52:43.666608761Z fixing permissions on existing directory [redacted] ... ok
+provider-db-1  | 2026-12-25T01:52:43.723173928Z creating subdirectories ... ok
+provider-db-1  | 2026-12-25T01:52:43.725352220Z selecting dynamic shared memory implementation ... posix
+provider-db-1  | 2026-12-25T01:52:44.133955220Z selecting default "max_connections" ... 100
+provider-db-1  | 2026-12-25T01:52:44.615619178Z selecting default "shared_buffers" ... 128MB
+provider-db-1  | 2026-12-25T01:52:44.635235137Z selecting default time zone ... Etc/UTC
+provider-db-1  | 2026-12-25T01:52:44.652201262Z creating configuration files ... ok
+provider-db-1  | 2026-12-25T01:52:47.041391721Z running bootstrap script ... ok
+provider-db-1  | 2026-12-25T01:52:51.008392292Z performing post-bootstrap initialization ... ok
+provider-db-1  | 2026-12-25T01:52:51.286915001Z syncing data to disk ... ok
+provider-db-1  | 2026-12-25T01:52:51.287000417Z 
+provider-db-1  | 2026-12-25T01:52:51.287004376Z 
+provider-db-1  | 2026-12-25T01:52:51.287007209Z Success. You can now start the database server using:
+provider-db-1  | 2026-12-25T01:52:51.287008209Z 
+provider-db-1  | 2026-12-25T01:52:51.287009167Z     pg_ctl -D [redacted] -l logfile start
+provider-db-1  | 2026-12-25T01:52:51.287012542Z 
+provider-db-1  | 2026-12-25T01:52:51.286965626Z initdb: warning: enabling "trust" authentication for local connections
+provider-db-1  | 2026-12-25T01:52:51.287058876Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+provider-db-1  | 2026-12-25T01:52:51.487342792Z waiting for server to start....2026-12-25 01:52:51.487 UTC [84] LOG:  starting PostgreSQL 17.6 (Debian [redacted]) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+provider-db-1  | 2026-12-25T01:52:51.491500584Z 2026-12-25 01:52:51.491 UTC [84] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+provider-db-1  | 2026-12-25T01:52:51.502748292Z 2026-12-25 01:52:51.502 UTC [87] LOG:  database system was shut down at 2026-12-25 01:52:50 UTC
+provider-db-1  | 2026-12-25T01:52:51.509092084Z 2026-12-25 01:52:51.508 UTC [84] LOG:  database system is ready to accept connections
+provider-db-1  | 2026-12-25T01:52:51.562514417Z  done
+provider-db-1  | 2026-12-25T01:52:51.562541584Z server started
+provider-db-1  | 2026-12-25T01:52:53.062294543Z CREATE DATABASE
+provider-db-1  | 2026-12-25T01:52:53.065225626Z 
+provider-db-1  | 2026-12-25T01:52:53.065666251Z 
+provider-db-1  | 2026-12-25T01:52:53.065671210Z [redacted]/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+provider-db-1  | 2026-12-25T01:52:53.065672626Z 
+provider-db-1  | 2026-12-25T01:52:53.068693876Z waiting for server to shut down....2026-12-25 01:52:53.068 UTC [84] LOG:  received fast shutdown request
+provider-db-1  | 2026-12-25T01:52:53.074530376Z 2026-12-25 01:52:53.074 UTC [84] LOG:  aborting any active transactions
+provider-db-1  | 2026-12-25T01:52:53.082359751Z 2026-12-25 01:52:53.082 UTC [84] LOG:  background worker "logical replication launcher" (PID 90) exited with exit code 1
+provider-db-1  | 2026-12-25T01:52:53.088481210Z 2026-12-25 01:52:53.088 UTC [85] LOG:  shutting down
+provider-db-1  | 2026-12-25T01:52:53.090174585Z 2026-12-25 01:52:53.089 UTC [85] LOG:  checkpoint starting: shutdown immediate
+provider-db-1  | 2026-12-25T01:52:53.300903127Z 2026-12-25 01:52:53.300 UTC [85] LOG:  checkpoint complete: wrote 921 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.179 s, sync=0.027 s, total=0.213 s; sync files=301, longest=0.011 s, average=0.001 s; distance=4238 kB, estimate=4238 kB; lsn=0/1908960, redo lsn=0/1908960
+provider-db-1  | 2026-12-25T01:52:53.312667668Z 2026-12-25 01:52:53.312 UTC [84] LOG:  database system is shut down
+provider-db-1  | 2026-12-25T01:52:53.377611668Z  done
+provider-db-1  | 2026-12-25T01:52:53.377640335Z server stopped
+provider-db-1  | 2026-12-25T01:52:53.381894085Z 
+provider-db-1  | 2026-12-25T01:52:53.381909710Z PostgreSQL init process complete; ready for start up.
+provider-db-1  | 2026-12-25T01:52:53.381911293Z 
+provider-db-1  | 2026-12-25T01:52:53.580288710Z 2026-12-25 01:52:53.580 UTC [1] LOG:  starting PostgreSQL 17.6 (Debian [redacted]) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+provider-db-1  | 2026-12-25T01:52:53.583177502Z 2026-12-25 01:52:53.583 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+provider-db-1  | 2026-12-25T01:52:53.583186002Z 2026-12-25 01:52:53.583 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+provider-db-1  | 2026-12-25T01:52:53.589526502Z 2026-12-25 01:52:53.589 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+provider-db-1  | 2026-12-25T01:52:53.594831002Z 2026-12-25 01:52:53.594 UTC [106] LOG:  database system was shut down at 2026-12-25 01:52:53 UTC
+provider-db-1  | 2026-12-25T01:52:53.602787585Z 2026-12-25 01:52:53.602 UTC [1] LOG:  database system is ready to accept connections
+gate-1         | 2026-12-25T01:53:00.913785214Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:02.011133839Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:03.336664548Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:04.424612049Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:05.571876591Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:06.757086966Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:08.064102342Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:09.128455176Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:10.292816010Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:11.555815802Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:12.670848552Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:13.725134928Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:14.792544637Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:15.964385471Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:17.217895263Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:18.449318597Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:19.510985125Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:20.614164750Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:21.729316126Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:22.958470376Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:24.089543710Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:25.228923919Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:26.271151878Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:27.345934587Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:28.423705546Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:29.479428296Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:30.554138130Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:31.666172131Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:32.707206048Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:33.746484215Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:34.791515882Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:35.876435091Z upstream lookup failed: [redacted]:8080 ENOTFOUND
+gate-1         | 2026-12-25T01:53:36.942851258Z upstream connect failed: [redacted] 172.23.0.4:8080 ECONNREFUSED
+gate-1         | 2026-12-25T01:53:38.191970509Z upstream connect failed: [redacted] 172.23.0.4:8080 ECONNREFUSED
+gate-1         | 2026-12-25T01:53:39.324298634Z upstream connect failed: [redacted] 172.23.0.4:8080 ECONNREFUSED
+gate-1         | 2026-12-25T01:53:52.462309626Z upstream connect failed: [redacted] 172.21.0.4:8666 ECONNREFUSED
+mandateops-relay-1  | 2026-12-25T01:52:57.823635504Z {"level":"info","version":"2.13.0","caller":"server.go:79","time":"2026-12-25T01:52:57Z","message":"Starting Toxiproxy"}
+mandateops-relay-1  | 2026-12-25T01:52:57.884767670Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","caller":"proxy.go:123","time":"2026-12-25T01:52:57Z","message":"Started proxy"}
+mandateops-relay-1  | 2026-12-25T01:52:57.884957129Z {"level":"info","name":"wise-sandbox","listen":"0.0.0.0:8667","upstream":"api.wise-sandbox.com:443","caller":"proxy.go:123","time":"2026-12-25T01:52:57Z","message":"Started proxy"}
+mandateops-relay-1  | 2026-12-25T01:52:57.884984420Z {"level":"info","proxies":2,"caller":"api.go:201","time":"2026-12-25T01:52:57Z","message":"Populated proxies from file"}
+mandateops-relay-1  | 2026-12-25T01:52:57.886803087Z {"level":"info","address":"0.0.0.0:8474","caller":"api.go:73","time":"2026-12-25T01:52:57Z","message":"Starting Toxiproxy HTTP server"}
+mandateops-relay-1  | 2026-12-25T01:52:57.886814795Z {"level":"warn","address":"0.0.0.0:8474","caller":"api.go:103","time":"2026-12-25T01:52:57Z","message":"HTTP API is unauthenticated and not bound to loopback; set TOXIPROXY_AUTH_TOKEN to require a token"}
+mandateops-relay-1  | 2026-12-25T01:53:02.009107839Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:49520","caller":"proxy.go:204","time":"2026-12-25T01:53:02Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:02.016143047Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:59302->172.21.0.3:8080: read tcp 172.21.0.4:59302->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:02Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:03.328403381Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:49532","caller":"proxy.go:204","time":"2026-12-25T01:53:03Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:03.334893881Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:59310->172.21.0.3:8080: read tcp 172.21.0.4:59310->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:03Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:04.405768757Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:42028","caller":"proxy.go:204","time":"2026-12-25T01:53:04Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:04.419320715Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:58386->172.21.0.3:8080: read tcp 172.21.0.4:58386->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:04Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:06.751672966Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:42032","caller":"proxy.go:204","time":"2026-12-25T01:53:06Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:06.752828466Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:58388->172.21.0.3:8080: read tcp 172.21.0.4:58388->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:06Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:10.285357926Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:42036","caller":"proxy.go:204","time":"2026-12-25T01:53:10Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:10.286587801Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:58402->172.21.0.3:8080: read tcp 172.21.0.4:58402->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:10Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:11.550850677Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:42048","caller":"proxy.go:204","time":"2026-12-25T01:53:11Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:11.554717885Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:58408->172.21.0.3:8080: read tcp 172.21.0.4:58408->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:11Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:12.665279344Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:42054","caller":"proxy.go:204","time":"2026-12-25T01:53:12Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:12.666417719Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:58424->172.21.0.3:8080: read tcp 172.21.0.4:58424->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:12Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:14.787674137Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:55352","caller":"proxy.go:204","time":"2026-12-25T01:53:14Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:14.793264470Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:40796->172.21.0.3:8080: read tcp 172.21.0.4:40796->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:14Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:18.430581680Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:55354","caller":"proxy.go:204","time":"2026-12-25T01:53:18Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:18.434482722Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:40800->172.21.0.3:8080: read tcp 172.21.0.4:40800->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:18Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:20.605171250Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:55362","caller":"proxy.go:204","time":"2026-12-25T01:53:20Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:20.609192417Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:40802->172.21.0.3:8080: read tcp 172.21.0.4:40802->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:20Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:22.954977251Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:55372","caller":"proxy.go:204","time":"2026-12-25T01:53:22Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:22.956450210Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:40806->172.21.0.3:8080: read tcp 172.21.0.4:40806->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:22Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:24.086704960Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:50200","caller":"proxy.go:204","time":"2026-12-25T01:53:24Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:24.091177752Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:51462->172.21.0.3:8080: read tcp 172.21.0.4:51462->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:24Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:25.224888502Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:50204","caller":"proxy.go:204","time":"2026-12-25T01:53:25Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:25.226808586Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:51464->172.21.0.3:8080: read tcp 172.21.0.4:51464->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:25Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:27.341552378Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:50210","caller":"proxy.go:204","time":"2026-12-25T01:53:27Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:27.342945503Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:51466->172.21.0.3:8080: read tcp 172.21.0.4:51466->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:27Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:28.417913546Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:50222","caller":"proxy.go:204","time":"2026-12-25T01:53:28Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:28.418616837Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:51470->172.21.0.3:8080: read tcp 172.21.0.4:51470->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:28Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:29.475181380Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:50234","caller":"proxy.go:204","time":"2026-12-25T01:53:29Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:29.476230505Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:51476->172.21.0.3:8080: read tcp 172.21.0.4:51476->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:29Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:30.549766838Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:50240","caller":"proxy.go:204","time":"2026-12-25T01:53:30Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:30.552394797Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:51490->172.21.0.3:8080: read tcp 172.21.0.4:51490->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:30Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:31.663564089Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:50254","caller":"proxy.go:204","time":"2026-12-25T01:53:31Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:31.664012672Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:51504->172.21.0.3:8080: read tcp 172.21.0.4:51504->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:31Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:32.702990131Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:50258","caller":"proxy.go:204","time":"2026-12-25T01:53:32Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:32.704171173Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:51512->172.21.0.3:8080: read tcp 172.21.0.4:51512->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:32Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:33.742629173Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:50274","caller":"proxy.go:204","time":"2026-12-25T01:53:33Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:33.743967715Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:51518->172.21.0.3:8080: read tcp 172.21.0.4:51518->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:33Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:34.788221340Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:58940","caller":"proxy.go:204","time":"2026-12-25T01:53:34Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:34.800218549Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:60940->172.21.0.3:8080: read tcp 172.21.0.4:60940->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:34Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:36.934760341Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:58944","caller":"proxy.go:204","time":"2026-12-25T01:53:36Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:36.946866425Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:60954->172.21.0.3:8080: read tcp 172.21.0.4:60954->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:36Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:38.189779842Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:58946","caller":"proxy.go:204","time":"2026-12-25T01:53:38Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:38.194142592Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:60970->172.21.0.3:8080: read tcp 172.21.0.4:60970->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:38Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:39.323113634Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:58958","caller":"proxy.go:204","time":"2026-12-25T01:53:39Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:39.328246051Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:60972->172.21.0.3:8080: read tcp 172.21.0.4:60972->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:39Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:40.409491676Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:58964","caller":"proxy.go:204","time":"2026-12-25T01:53:40Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:40.410303093Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:60986->172.21.0.3:8080: read tcp 172.21.0.4:60986->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:40Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:41.471835677Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:58968","caller":"proxy.go:204","time":"2026-12-25T01:53:41Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:41.472522802Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:60998->172.21.0.3:8080: read tcp 172.21.0.4:60998->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:41Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:42.506959677Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:58980","caller":"proxy.go:204","time":"2026-12-25T01:53:42Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:42.508653844Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:32768->172.21.0.3:8080: read tcp 172.21.0.4:32768->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:42Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:43.544050303Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:58992","caller":"proxy.go:204","time":"2026-12-25T01:53:43Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:43.544803720Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:32784->172.21.0.3:8080: read tcp 172.21.0.4:32784->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:43Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:44.655897095Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:57294","caller":"proxy.go:204","time":"2026-12-25T01:53:44Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:44.656827012Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:34132->172.21.0.3:8080: read tcp 172.21.0.4:34132->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:44Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:45.697729846Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:57298","caller":"proxy.go:204","time":"2026-12-25T01:53:45Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:45.698340429Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:34148->172.21.0.3:8080: read tcp 172.21.0.4:34148->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:45Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:48.921380889Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:57306","caller":"proxy.go:204","time":"2026-12-25T01:53:48Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:48.922034597Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:34152->172.21.0.3:8080: read tcp 172.21.0.4:34152->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:48Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:50.309699292Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:57308","caller":"proxy.go:204","time":"2026-12-25T01:53:50Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:50.313535875Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:34162->172.21.0.3:8080: read tcp 172.21.0.4:34162->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:50Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:51.406648959Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:57310","caller":"proxy.go:204","time":"2026-12-25T01:53:51Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:51.407188667Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:34164->172.21.0.3:8080: read tcp 172.21.0.4:34164->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:51Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:52.327632834Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:57316","caller":"proxy.go:204","time":"2026-12-25T01:53:52Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:52.434799668Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:34174->172.21.0.3:8080: read tcp 172.21.0.4:34174->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:52Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:52.434827418Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":516,"error":"writeto tcp 172.21.0.4:8666->172.21.0.5:57316: read tcp 172.21.0.4:8666->172.21.0.5:57316: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:52Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:52.434830084Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","caller":"proxy.go:265","time":"2026-12-25T01:53:52Z","message":"Terminated proxy"}
+mandateops-relay-1  | 2026-12-25T01:53:52.484371793Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","caller":"proxy.go:123","time":"2026-12-25T01:53:52Z","message":"Started proxy"}
+mandateops-relay-1  | 2026-12-25T01:53:52.507858251Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:57336","caller":"proxy.go:204","time":"2026-12-25T01:53:52Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:52.513878626Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":516,"error":"writeto tcp 172.21.0.4:8666->172.21.0.5:57336: read tcp 172.21.0.4:8666->172.21.0.5:57336: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:52Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:55.592459044Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:58540","caller":"proxy.go:204","time":"2026-12-25T01:53:55Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:55.593278419Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:53424->172.21.0.3:8080: read tcp 172.21.0.4:53424->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:55Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:53:58.794342963Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:58556","caller":"proxy.go:204","time":"2026-12-25T01:53:58Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:53:58.796735504Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:53436->172.21.0.3:8080: read tcp 172.21.0.4:53436->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:53:58Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:54:01.929201881Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:58566","caller":"proxy.go:204","time":"2026-12-25T01:54:01Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:54:01.930168089Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:53440->172.21.0.3:8080: read tcp 172.21.0.4:53440->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:54:01Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:54:02.970444715Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:58574","caller":"proxy.go:204","time":"2026-12-25T01:54:02Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:54:02.971097715Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:53442->172.21.0.3:8080: read tcp 172.21.0.4:53442->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:54:02Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:54:05.049259924Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:46976","caller":"proxy.go:204","time":"2026-12-25T01:54:05Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:54:05.050037799Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:56394->172.21.0.3:8080: read tcp 172.21.0.4:56394->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:54:05Z","message":"Source terminated"}
+mandateops-relay-1  | 2026-12-25T01:54:06.089649049Z {"level":"info","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","client":"172.21.0.5:46982","caller":"proxy.go:204","time":"2026-12-25T01:54:06Z","message":"Accepted client"}
+mandateops-relay-1  | 2026-12-25T01:54:06.090228841Z {"level":"warn","name":"provider","listen":"0.0.0.0:8666","upstream":"provider:8080","bytes":0,"error":"writeto tcp 172.21.0.4:56410->172.21.0.3:8080: read tcp 172.21.0.4:56410->172.21.0.3:8080: use of closed network connection","caller":"link.go:135","time":"2026-12-25T01:54:06Z","message":"Source terminated"}
+payments-1  | 2026-12-25T01:53:39.400739884Z 127.0.0.1 - - [25/Dec/2026 01:53:39] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:53:41.536444635Z 127.0.0.1 - - [25/Dec/2026 01:53:41] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:53:43.312399886Z 127.0.0.1 - - [25/Dec/2026 01:53:43] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:53:45.122964054Z 127.0.0.1 - - [25/Dec/2026 01:53:45] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:53:46.802768304Z 127.0.0.1 - - [25/Dec/2026 01:53:46] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:53:48.552625514Z 127.0.0.1 - - [25/Dec/2026 01:53:48] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:53:50.165387875Z 127.0.0.1 - - [25/Dec/2026 01:53:50] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:53:51.824780876Z 127.0.0.1 - - [25/Dec/2026 01:53:51] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:53:52.435720751Z 172.23.0.2 - - [25/Dec/2026 01:53:52] "POST /payouts HTTP/1.1" 502 -
+payments-1  | 2026-12-25T01:53:52.514432460Z 172.23.0.2 - - [25/Dec/2026 01:53:52] "POST /payouts HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:53:53.319779627Z 127.0.0.1 - - [25/Dec/2026 01:53:53] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:53:53.618867210Z 172.23.0.2 - - [25/Dec/2026 01:53:53] "GET / HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:53:54.874101294Z 127.0.0.1 - - [25/Dec/2026 01:53:54] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:53:56.519087628Z 127.0.0.1 - - [25/Dec/2026 01:53:56] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:53:58.167450046Z 127.0.0.1 - - [25/Dec/2026 01:53:58] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:53:59.765557421Z 127.0.0.1 - - [25/Dec/2026 01:53:59] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:54:01.333259880Z 127.0.0.1 - - [25/Dec/2026 01:54:01] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:54:02.835896006Z 127.0.0.1 - - [25/Dec/2026 01:54:02] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:54:04.357308465Z 127.0.0.1 - - [25/Dec/2026 01:54:04] "GET /health HTTP/1.1" 200 -
+payments-1  | 2026-12-25T01:54:05.846438299Z 127.0.0.1 - - [25/Dec/2026 01:54:05] "GET /health HTTP/1.1" 200 -

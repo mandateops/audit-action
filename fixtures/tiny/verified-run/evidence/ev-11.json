@@ -1,1 +1,12 @@
-"release_provider_hold"
+{
+  "action": "release_provider_hold",
+  "elapsed_ms": 2,
+  "outcome": {
+    "body": {
+      "released": true
+    },
+    "result": "response"
+  },
+  "requests": 1,
+  "started_ms": 373
+}

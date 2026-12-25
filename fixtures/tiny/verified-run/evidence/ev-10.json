@@ -1,12 +1,33 @@
 {
-  "action": "release_provider_hold",
-  "elapsed_ms": 2,
+  "action": "read_traffic_at_fault",
+  "elapsed_ms": 5,
   "outcome": {
     "body": {
-      "released": true
+      "direct": 0,
+      "flow": {
+        "ambiguous": [],
+        "expected": 1,
+        "lookups": 0,
+        "omittedRequests": 0,
+        "providers": [
+          {
+            "expected": 1,
+            "lookups": 0,
+            "operation": "payout",
+            "provider": "bank",
+            "steps": 0
+          }
+        ],
+        "steps": 0,
+        "unsupported": []
+      },
+      "omittedRefusals": 0,
+      "proxied": 1,
+      "refused": [],
+      "unrecorded": 0
     },
     "result": "response"
   },
   "requests": 1,
-  "started_ms": 136
+  "started_ms": 361
 }

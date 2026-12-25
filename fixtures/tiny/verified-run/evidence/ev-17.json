@@ -1,9 +1,12 @@
 {
-  "action": "run_test",
-  "elapsed_ms": 0,
+  "action": "probe_backend",
+  "elapsed_ms": 4,
   "outcome": {
-    "result": "waited"
+    "body": {
+      "status": 200
+    },
+    "result": "response"
   },
   "requests": 1,
-  "started_ms": 1306
+  "started_ms": 1527
 }

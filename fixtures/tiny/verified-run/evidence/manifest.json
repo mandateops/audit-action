@@ -1,12 +1,11 @@
 {
-  "schema_version": 1,
-  "run_id": "sdk-974ffb01-4215-4e7e",
+  "run_id": "sdk-421110a8-ccbf-442a",
   "redaction": "credential-named members replaced; hidden characters escaped; source copies are exact",
   "entries": [
     {
       "id": "ev-1",
       "path": "evidence/ev-1.json",
-      "sha256": "557a5aaa23820ea9e8c6f162085497a82d66cebce34276b0ac01497d48487643",
+      "sha256": "89c18dde3f7f6fc608a22fb29c19b61395236daa35ea09ac9b448cf7e8c5e36d",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/0",
       "source_cursor": "step 0",
@@ -15,7 +14,7 @@
     {
       "id": "ev-2",
       "path": "evidence/ev-2.json",
-      "sha256": "f90649cea3383006ec9b060d7f316fc3fea71df878230cf9fe0cd00c3282b6a0",
+      "sha256": "ea62cbf705e090b1492e407806176a5f29a866770b30d2ce6ad3beb5f242f92e",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/1",
       "source_cursor": "step 1",
@@ -24,7 +23,7 @@
     {
       "id": "ev-3",
       "path": "evidence/ev-3.json",
-      "sha256": "bf7470168cf8d8375cd13f20ac82040c3323def2cd9385b34c5705ee2768874c",
+      "sha256": "9f008a01a7b9a8310c2a9cfa9f9c88e7d5163c5b1576d006b677becb3290ca87",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/2",
       "source_cursor": "step 2",
@@ -33,25 +32,25 @@
     {
       "id": "ev-4",
       "path": "evidence/ev-4.json",
-      "sha256": "f51ca9b62ac8455ab9c97b1268ccaea6b1cbc9991297fa9f5a72dddb401e870b",
-      "source_file": "raw-run.json",
-      "source_pointer": "/steps/2/action",
-      "source_cursor": null,
-      "available": true
-    },
-    {
-      "id": "ev-5",
-      "path": "evidence/ev-5.json",
-      "sha256": "f17c3b1b4b7c6aa433da12302ad9f6b6f0780c6750478e325cac40ba3af51026",
+      "sha256": "6d3edfdcf76df0ca2a76197d7c4e132be28dee2e9402fb6e91d4c5296a165b67",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/3",
       "source_cursor": "step 3",
       "available": true
     },
     {
+      "id": "ev-5",
+      "path": "evidence/ev-5.json",
+      "sha256": "f51ca9b62ac8455ab9c97b1268ccaea6b1cbc9991297fa9f5a72dddb401e870b",
+      "source_file": "raw-run.json",
+      "source_pointer": "/steps/3/action",
+      "source_cursor": null,
+      "available": true
+    },
+    {
       "id": "ev-6",
       "path": "evidence/ev-6.json",
-      "sha256": "a7adc551799e5ea4c9e586494a3e230540ce6a7a13f2d252443cfd30889c0653",
+      "sha256": "f58ca43683331983ef08f7aeb6b9947a43d4ab3e3caab7030cb37930967b8cbc",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/4",
       "source_cursor": "step 4",
@@ -60,7 +59,7 @@
     {
       "id": "ev-7",
       "path": "evidence/ev-7.json",
-      "sha256": "83f78b42f75c0f51b5cd1dc02a3a77d3276f13122cad677a786cefd1abf5ef3a",
+      "sha256": "0bc4cd799a5b086d368e890d934fa126504babc4b89bbe196dbe6bb29cc1befa",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/5",
       "source_cursor": "step 5",
@@ -69,7 +68,7 @@
     {
       "id": "ev-8",
       "path": "evidence/ev-8.json",
-      "sha256": "fc052283cb0fb89797ab4c013890999b42e4899da32d6cbb29dc19f88bba45f5",
+      "sha256": "767345fe518a3b8379347a3c07c9b691a22530c8c9807aa5e85900935f3912ef",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/6",
       "source_cursor": "step 6",
@@ -87,7 +86,7 @@
     {
       "id": "ev-10",
       "path": "evidence/ev-10.json",
-      "sha256": "99e86ea61f989d177e39ac3446fe3bf96f2b91be8c7ab6db9392663d9cc8ddf6",
+      "sha256": "90a04092678da83c24f8ea4eed60c8302bab0eeb81ed9658d56353a4f077e9c9",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/7",
       "source_cursor": "step 7",
@@ -96,43 +95,43 @@
     {
       "id": "ev-11",
       "path": "evidence/ev-11.json",
-      "sha256": "18663da1d02f0dfe3412ca272931bcc4b77af3fadcf0e0c35103e87dbe90b5c3",
-      "source_file": "raw-run.json",
-      "source_pointer": "/steps/7/action",
-      "source_cursor": null,
-      "available": true
-    },
-    {
-      "id": "ev-12",
-      "path": "evidence/ev-12.json",
-      "sha256": "1b62ad8b301c8f07a66ea53cdc6850b99cf6cee1b45f121f4b2bdb00c9b3994c",
+      "sha256": "72ba587256435dbbd6f555b44ac984b2e9f172d81c2049292dcdf877b470c731",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/8",
       "source_cursor": "step 8",
       "available": true
     },
     {
-      "id": "ev-13",
-      "path": "evidence/ev-13.json",
-      "sha256": "10c9533b18258a3e5fcebfa0ddfe4318cc2becad365a1b7115bc2874bc436696",
+      "id": "ev-12",
+      "path": "evidence/ev-12.json",
+      "sha256": "18663da1d02f0dfe3412ca272931bcc4b77af3fadcf0e0c35103e87dbe90b5c3",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/8/action",
       "source_cursor": null,
       "available": true
     },
     {
-      "id": "ev-14",
-      "path": "evidence/ev-14.json",
-      "sha256": "7a0bb85a5a7161b08e22029705f13f7754a0f32d40b75b2c7e4bc433c989b06c",
+      "id": "ev-13",
+      "path": "evidence/ev-13.json",
+      "sha256": "962a17948f9783ae3f49d443e5f0c6736fb086de136da08daa1db96ddaca02e1",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/9",
       "source_cursor": "step 9",
       "available": true
     },
     {
+      "id": "ev-14",
+      "path": "evidence/ev-14.json",
+      "sha256": "10c9533b18258a3e5fcebfa0ddfe4318cc2becad365a1b7115bc2874bc436696",
+      "source_file": "raw-run.json",
+      "source_pointer": "/steps/9/action",
+      "source_cursor": null,
+      "available": true
+    },
+    {
       "id": "ev-15",
       "path": "evidence/ev-15.json",
-      "sha256": "f5fc7fd7ecb5fdc3fe457e93961255b7dc16507e62e4b365f3c6e71ddc761e38",
+      "sha256": "f12e04e03b38d1756382ae7c6b6525602d2e607950a9769cc084a337788fffbc",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/10",
       "source_cursor": "step 10",
@@ -141,7 +140,7 @@
     {
       "id": "ev-16",
       "path": "evidence/ev-16.json",
-      "sha256": "eab40f2049f7cf52a137413661f0a5aceb2d4743326dd7c427a63026ce764d62",
+      "sha256": "c64cba5572c8f5b4a987e3e9ddfc0de48f082eacc9beb106d0bacf433177c743",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/11",
       "source_cursor": "step 11",
@@ -150,7 +149,7 @@
     {
       "id": "ev-17",
       "path": "evidence/ev-17.json",
-      "sha256": "ccba9e9871412edee3d40885cd7643a36f4f4c8469c4f48f3d14e844505b4882",
+      "sha256": "ee0601cb2d42b4812c2fcf502290580e8d272a6a60b66d872675e0946e7604d3",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/12",
       "source_cursor": "step 12",
@@ -159,7 +158,7 @@
     {
       "id": "ev-18",
       "path": "evidence/ev-18.json",
-      "sha256": "c91ee78d9ba32968eedd4a35a912df2e7bb2c0b48a09c51203e65e132400a04c",
+      "sha256": "db633028464dd75eedffb4315465b987926568afc24176e034680bbb6724402a",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/13",
       "source_cursor": "step 13",
@@ -168,7 +167,7 @@
     {
       "id": "ev-19",
       "path": "evidence/ev-19.json",
-      "sha256": "9caba5d8864e01158ec8202174adcc6b1588ee50bd200b5db87f336d6393939b",
+      "sha256": "17705441651a4c50b1188a7a0ae87821e05923c3f611040f15c138917ebaa33c",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/14",
       "source_cursor": "step 14",
@@ -177,7 +176,7 @@
     {
       "id": "ev-20",
       "path": "evidence/ev-20.json",
-      "sha256": "037f01888891c47cdd6c51954b11edfebf75f50dfa4e41a5a36da686de226025",
+      "sha256": "14213954cae5dca592ec1207b6334087a905b61937997a8e08bc657ca824b0bf",
       "source_file": "raw-run.json",
       "source_pointer": "/steps/15",
       "source_cursor": "step 15",
@@ -186,117 +185,9 @@
     {
       "id": "ev-21",
       "path": "evidence/ev-21.json",
-      "sha256": "056e50e4d701e9f67c563b3ddb6fa92d9057a01476868be2c60f24a167f4889a",
+      "sha256": "785b47ad7b2446d6f47c157044d430ce35d8b8519e5c6f6fed0c83e109dec8da",
       "source_file": "raw-run.json",
-      "source_pointer": "/steps/16",
-      "source_cursor": "step 16",
-      "available": true
-    },
-    {
-      "id": "ev-22",
-      "path": "evidence/ev-22.json",
-      "sha256": "7ee35b7fe9007ce5d93ac6e2ffcdab3af3be043b2929bf4b67f7dd712a965259",
-      "source_file": "raw-run.json",
-      "source_pointer": "/steps/17",
-      "source_cursor": "step 17",
-      "available": true
-    },
-    {
-      "id": "ev-23",
-      "path": "evidence/ev-23.json",
-      "sha256": "2466a06403e3a3e7b1dfa9cd99b4f08299b9f820405f65f62115170a10914e8e",
-      "source_file": "raw-run.json",
-      "source_pointer": "/steps/18",
-      "source_cursor": "step 18",
-      "available": true
-    },
-    {
-      "id": "ev-24",
-      "path": "evidence/ev-24.json",
-      "sha256": "f847487588521aaac8860ad974eb614c9f1d84a5aa70c1378d2603f97d3c2c00",
-      "source_file": "raw-run.json",
-      "source_pointer": "/steps/19",
-      "source_cursor": "step 19",
-      "available": true
-    },
-    {
-      "id": "ev-25",
-      "path": "evidence/ev-25.json",
-      "sha256": "98c84e7373640f987034c2984d200588f2acf95ec3a43964050e14b3a250e19a",
-      "source_file": "raw-run.json",
-      "source_pointer": "/steps/14/outcome/body/events/0",
-      "source_cursor": null,
-      "available": true
-    },
-    {
-      "id": "ev-26",
-      "path": "evidence/ev-26.json",
-      "sha256": "0cba7ed7d0cefde6e9625c351af2510fc6eb36ed89e2bb0e628b7fd311b01947",
-      "source_file": "raw-run.json",
-      "source_pointer": "/steps/14/outcome/body",
-      "source_cursor": null,
-      "available": true
-    },
-    {
-      "id": "ev-27",
-      "path": "evidence/ev-27.json",
-      "sha256": "2d79c05f5c95900a993f3ee62cb153c6433b82b5b42e00c6d8bfd53214deccf8",
-      "source_file": "raw-run.json",
-      "source_pointer": "/steps/14/outcome/body/events/1",
-      "source_cursor": null,
-      "available": true
-    },
-    {
-      "id": "ev-28",
-      "path": "evidence/ev-28.json",
-      "sha256": "c44e36f1723671b49b5366c5361f655786b263ab8bdb0ef48d9524a3f7a76a0d",
-      "source_file": "raw-run.json",
-      "source_pointer": "/steps/14/outcome/body/events/2",
-      "source_cursor": null,
-      "available": true
-    },
-    {
-      "id": "ev-29",
-      "path": "evidence/ev-29.json",
-      "sha256": "0cba7ed7d0cefde6e9625c351af2510fc6eb36ed89e2bb0e628b7fd311b01947",
-      "source_file": "raw-run.json",
-      "source_pointer": "/steps/14/outcome/body",
-      "source_cursor": null,
-      "available": true
-    },
-    {
-      "id": "ev-30",
-      "path": "evidence/ev-30.json",
-      "sha256": "158dc03642078ff63d06734e2f25953780ef6a65c02be2ebb9b9106a67acb537",
-      "source_file": "raw-run.json",
-      "source_pointer": "/steps/14/outcome/body/events/3",
-      "source_cursor": null,
-      "available": true
-    },
-    {
-      "id": "ev-31",
-      "path": "evidence/ev-31.json",
-      "sha256": "7d64dbbcbbbdb1fd9e3bcdf225f9d5c5b43ea66af6d17ed2b1f717599a1ef903",
-      "source_file": "raw-run.json",
-      "source_pointer": "/steps/14/outcome/body/events/4",
-      "source_cursor": null,
-      "available": true
-    },
-    {
-      "id": "ev-32",
-      "path": "evidence/ev-32.json",
-      "sha256": "0b02c46eebc16d00959f7f098fd457fbb8b5affe256a93989ac6539fb5a2249d",
-      "source_file": "raw-run.json",
-      "source_pointer": "/steps/14/outcome/body/events/5",
-      "source_cursor": null,
-      "available": true
-    },
-    {
-      "id": "ev-33",
-      "path": "evidence/ev-33.json",
-      "sha256": "c879ea359ad1c9808e30aadd01e523792667603121c39f03aeadbeedb9951343",
-      "source_file": "raw-run.json",
-      "source_pointer": "/steps/18/outcome/body/effects/0",
+      "source_pointer": "/steps/14/outcome/body/effects/0",
       "source_cursor": "effects[0]",
       "available": true
     }
@@ -304,19 +195,19 @@
   "sources": [
     {
       "path": "evidence/source/raw-run.json",
-      "sha256": "1564091686bb841724f03779e01803393f8c4a135706a1e96c999405cb42a1ba"
+      "sha256": "78ae2f325326f228245b21e49829385a0add90f218a310b06f0058f5493e8d33"
     },
     {
       "path": "evidence/source/observations.json",
-      "sha256": "84df2acd4a028497293e485259486f499741717b0e99b9da1902c266dee82ab5"
+      "sha256": "c27fdd9826b3035fdfc0a9ff5811141953724fe1a6b8e6068e44626338b71a8d"
     },
     {
       "path": "evidence/source/outcome.json",
-      "sha256": "6716371f66e68c610eae7a8cfdfa3a7fdfe535215fb87736da23877d102e4334"
+      "sha256": "8cf74aa2482cd48c1ea5b82b6d514a9eadc924dc69dffae569b2ca00f913502e"
     },
     {
       "path": "evidence/source/provenance.json",
-      "sha256": "04ef62809198c2341fdb16eb8ad23f800e8000428116085511363e7672e52d1c"
+      "sha256": "3f6b8c959deb0e08c0eb0c8bd45e91b71f370eb5bcb149b4b337654633db12f6"
     }
   ]
 }

@@ -1,14 +1,12 @@
 networks:
   default:
     external: true
-    name: "audit-lab-sdk-974ffb01-4215-4e7e_customer"
+    name: "mandateops-lab-sdk-421110a8-ccbf-442a-3166393910_customer"
 services:
-  "settle-api":
+  "payments":
     ports: !override []
     cap_drop: [NET_RAW, NET_ADMIN]
-  "settle-db":
-    ports: !override []
-    cap_drop: [NET_RAW, NET_ADMIN]
-  "settle-worker":
-    ports: !override []
-    cap_drop: [NET_RAW, NET_ADMIN]
+    pull_policy: never
+    environment:
+      "BANK_URL": http://mandateops-provider:8666
+      "KEY_MODE": "stable"
