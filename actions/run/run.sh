@@ -35,8 +35,9 @@ touch "$marker"
 # Runs count when their directory changed after the marker; waiting one
 # second keeps that true on file systems with one-second timestamps.
 sleep 1
+[[ -z "${MANDATEOPS_API_KEY:-}" ]] || echo "::add-mask::$MANDATEOPS_API_KEY"
 exit_code=0
-(cd "$directory" && MANDATEOPS_RUNS_DIR="$runs" env -u MANDATEOPS_API_KEY \
+(cd "$directory" && MANDATEOPS_RUNS_DIR="$runs" \
   bash -euo pipefail -c "$INPUT_COMMAND") || exit_code=$?
 output command-exit-code "$exit_code"
 

@@ -120,6 +120,7 @@ jobs:
           INPUT_COMMAND: ${{ inputs.command }}
           INPUT_WORKING_DIRECTORY: ${{ inputs.working-directory }}
           INPUT_EXPECTED_RUNS: ""
+          MANDATEOPS_API_KEY: ${{ secrets.api-key }}
         run: |
           [[ -n "$INPUT_COMMAND" ]] || { echo "command is required in local mode" >&2; exit 1; }
           "$ACTION_PATH/run.sh"
